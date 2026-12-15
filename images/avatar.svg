@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EFE9E1"/>
+      <stop offset="1" stop-color="#DCD3C7"/>
+    </linearGradient>
+    <linearGradient id="fig" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7C8A82"/>
+      <stop offset="1" stop-color="#556158"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="560" fill="url(#bg)"/>
+  <circle cx="240" cy="214" r="92" fill="#C9B7A6"/>
+  <path d="M120 560 C120 420 168 342 240 342 C312 342 360 420 360 560 Z" fill="url(#fig)"/>
+  <path d="M150 210 C150 132 330 132 330 210 L330 176 C330 108 150 108 150 176 Z" fill="#3C3A38"/>
+  <circle cx="208" cy="214" r="5" fill="#3C3A38"/>
+  <circle cx="272" cy="214" r="5" fill="#3C3A38"/>
+  <path d="M222 248 Q240 262 258 248" stroke="#9A6B5E" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="240" y="524" font-family="sans-serif" font-size="18" fill="#F7F4EF" text-anchor="middle" letter-spacing="6">PORTRAIT</text>
+</svg>
