@@ -148,8 +148,9 @@ a { color:inherit; text-decoration:none; }
 .work-actions { display:flex; gap:18px; flex-wrap:wrap; }
 .work-more { font-size:14px; color:var(--accent); font-weight:600; }
 .work-more::after { content:""; }
-.work-more:not(.ext)::after { content:" →"; }
+.work-more:not(.ext):not(.site)::after { content:" →"; }
 .work-more.ext { color:var(--accent-2); }
+.work-more.site { color:var(--accent-2); }
 .work-more:hover { text-decoration:underline; }
 
 /* ---------- 时间线 ---------- */
@@ -205,6 +206,10 @@ a { color:inherit; text-decoration:none; }
 .detail-block { margin-bottom:38px; }
 .detail-block h2 { font-family:var(--serif); font-size:24px; margin-bottom:12px; padding-left:14px; border-left:4px solid var(--accent); }
 .detail-block p { color:var(--ink-soft); }
+.detail-visit { background:color-mix(in srgb,var(--accent-2) 7%,transparent); border:1px solid color-mix(in srgb,var(--accent-2) 22%,transparent);
+  border-radius:14px; padding:22px 26px; margin-bottom:34px; }
+.detail-visit .visit-note { margin:0 0 16px; font-size:14px; }
+.detail-visit .btn { padding:11px 26px; font-size:14px; }
 .step { display:flex; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:12px; }
 .step-num { flex:0 0 28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; }
 .step h3 { font-size:16px; color:var(--accent); margin-bottom:4px; }

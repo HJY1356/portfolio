@@ -204,6 +204,9 @@
         var cat = safe(w.category);
         var detailBtn = '<a class="work-more" href="' +
           safe(w.link || ("index0" + w.number + ".html")) + '">查看作品 →</a>';
+        var siteBtn = w.siteUrl
+          ? '<a class="work-more site" href="' + safe(w.siteUrl) +
+            '" target="_blank" rel="noopener">' + safe(w.siteLabel || "打开原作业网页") + " ↗</a>" : "";
         var extBtn = w.external && w.externalUrl
           ? '<a class="work-more ext" href="' + safe(w.externalUrl) +
             '" target="_blank" rel="noopener">访问线上站点 ↗</a>' : "";
@@ -213,7 +216,7 @@
           '<div class="sub">' + safe(w.subtitle) + "</div>" +
           '<div class="desc">' + safe(w.summary) + "</div>" +
           '<div class="tags">' + tags + "</div>" +
-          '<div class="work-actions">' + detailBtn + extBtn + "</div></div></article>";
+          '<div class="work-actions">' + detailBtn + siteBtn + extBtn + "</div></div></article>";
       }).join("");
       // 作品筛选
       var fb = $("filter-bar");
@@ -293,6 +296,17 @@
     var body = $("detail-body");
     if (body) {
       var html = "";
+      // 顶部直达入口：原作业网页 / 线上站点
+      var visitUrl = w.siteUrl || (w.external && w.externalUrl);
+      var visitLabel = w.siteUrl
+        ? (w.siteLabel || "打开原作业网页")
+        : (w.externalLabel || "访问线上站点");
+      if (visitUrl) {
+        html += '<section class="detail-block reveal detail-visit">' +
+          '<p class="visit-note">作品原网页已随本站打包，点击即可在新标签页直接查看完整效果。</p>' +
+          '<a class="btn" href="' + safe(visitUrl) + '" target="_blank" rel="noopener">' +
+          safe(visitLabel) + " ↗</a></section>";
+      }
       function block(title, text) {
         if (!text) return "";
         return '<section class="detail-block reveal"><h2>' + safe(title) + "</h2><p>" + safe(text) + "</p></section>";
@@ -310,10 +324,6 @@
       if (d.reflection) {
         html += '<section class="detail-block reveal"><h2>复盘</h2><div class="detail-quote">' +
           safe(d.reflection) + "</div></section>";
-      }
-      if (w.external && w.externalUrl) {
-        html += '<section class="detail-block reveal"><a class="btn" href="' + safe(w.externalUrl) +
-          '" target="_blank" rel="noopener">' + safe(w.externalLabel || "访问线上站点") + " ↗</a></section>";
       }
       var works = D.works || [];
       var idx = works.indexOf(w);

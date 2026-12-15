@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="1UeitBZlqmNXnwW02Jh9S2">
+<head data-page-node-id="pzxA5G7SECLpkdYAAK0cE2">
+<meta charset="UTF-8" data-page-node-id="VuWYCGUY8UyCVwsizKmK97" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="o1eNTksZOhraytfMVaOtVk" />
+<title>传播学互动实验室 · Vibe Coding 知识讲解</title>
+<meta name="description" content="用 Vibe Coding 制作的传播学核心理论可交互讲解：5W 模式、议程设置、沉默的螺旋、使用与满足、编码解码，含文字、图解、动画微视频与互动测验。" data-page-node-id="uwiNSni8fx8iFeTSUHg0Lc" />
+<style>
+  :root{
+    --ink:#1f2733; --ink-2:#4d5766; --ink-3:#7d8796;
+    --paper:#fbfaf7; --paper-2:#ffffff; --line:#e7e4dc;
+    --brand:#c8552f; --brand-2:#e07b3c; --brand-soft:#fbece2;
+    --teal:#1f7a6d; --teal-soft:#e4f2ee;
+    --blue:#2c5d86; --blue-soft:#e6eef5;
+    --gold:#b8892b; --gold-soft:#f8f0dc;
+    --shadow:0 16px 40px rgba(31,39,51,.08);
+    --shadow-sm:0 6px 18px rgba(31,39,51,.07);
+    --r:18px; --r-sm:12px;
+    --font:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  /* paper grain */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:radial-gradient(#d9d4c8 .6px,transparent .6px);background-size:22px 22px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+
+  /* progress */
+  #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--gold));width:0;z-index:100;transition:width .1s linear}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1120px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:16px;box-shadow:var(--shadow-sm)}
+  .logo small{display:block;font-size:10px;font-weight:600;color:var(--ink-3);letter-spacing:1.5px}
+  .nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{font-size:13px;color:var(--ink-2);padding:7px 12px;border-radius:20px;white-space:nowrap;transition:.2s;font-weight:600}
+  .nav-links a:hover{background:var(--paper);color:var(--brand)}
+  .nav-links a.active{background:var(--brand);color:#fff}
+
+  /* hero */
+  header{position:relative;padding:74px 0 60px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--brand);text-transform:uppercase;
+    background:var(--brand-soft);padding:7px 14px;border-radius:30px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:blink 1.6s infinite}
+  h1{font-family:var(--serif);font-size:clamp(38px,5.6vw,66px);line-height:1.14;margin:22px 0 18px;letter-spacing:1px}
+  h1 .hl{background:linear-gradient(transparent 62%,#f6d9c4 62%);position:relative}
+  .lead{font-size:17px;color:var(--ink-2);max-width:560px;line-height:1.9}
+  .lead b{color:var(--brand)}
+  .hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:14px;border:none;transition:.2s}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(200,85,47,.28)}
+  .btn-primary:hover{background:#b34926;transform:translateY(-2px)}
+  .btn-ghost{background:var(--paper-2);color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .hero-meta{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+  .hero-meta div{font-size:13px;color:var(--ink-3)}
+  .hero-meta b{display:block;font-size:24px;color:var(--ink);font-family:var(--serif)}
+
+  /* hero art */
+  .hero-art{position:relative;aspect-ratio:1;max-width:420px;margin:auto;width:100%}
+  .orbit{position:absolute;inset:0;display:grid;place-items:center}
+  .ring{position:absolute;border:1px solid var(--line);border-radius:50%}
+  .r1{inset:6%}.r2{inset:20%}.r3{inset:34%}
+  .ring.dash{border-style:dashed;border-color:#d9d3c6}
+  .spin-slow{animation:spin 26s linear infinite}.spin-rev{animation:spin 20s linear infinite reverse}
+  .node{position:absolute;width:14px;height:14px;border-radius:50%;top:-7px;left:50%;transform:translateX(-50%);box-shadow:0 0 0 5px rgba(255,255,255,.8)}
+  .n-brand{background:var(--brand)}.n-teal{background:var(--teal)}.n-blue{background:var(--blue)}.n-gold{background:var(--gold)}
+  .core{width:118px;height:118px;border-radius:50%;background:var(--paper-2);box-shadow:var(--shadow);display:grid;place-items:center;text-align:center;z-index:2}
+  .core span{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.3}
+  .core small{display:block;font-size:10px;color:var(--ink-3);letter-spacing:2px;margin-top:4px}
+  .pulse{position:absolute;width:118px;height:118px;border-radius:50%;border:2px solid var(--brand);animation:pulse 3s ease-out infinite;opacity:0}
+  .float-tag{position:absolute;background:var(--paper-2);border:1px solid var(--line);padding:7px 12px;border-radius:20px;font-size:11px;font-weight:700;color:var(--ink-2);box-shadow:var(--shadow-sm);white-space:nowrap}
+  .ft1{top:12%;left:-2%;animation:float 5s ease-in-out infinite}
+  .ft2{bottom:16%;right:-3%;animation:float 6s ease-in-out infinite .8s}
+  .ft3{bottom:6%;left:8%;animation:float 7s ease-in-out infinite .4s}
+
+  /* section base */
+  section.block{padding:76px 0;border-top:1px solid var(--line)}
+  .sec-head{max-width:760px;margin-bottom:38px}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--teal)}
+  h2{font-family:var(--serif);font-size:clamp(28px,4vw,42px);line-height:1.25;margin:14px 0 14px}
+  .sec-desc{color:var(--ink-2);font-size:15.5px;line-height:1.9}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .tag{font-size:11px;font-weight:700;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:5px 11px;border-radius:20px}
+
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+  .note{background:var(--gold-soft);border-left:3px solid var(--gold);padding:14px 18px;border-radius:0 10px 10px 0;font-size:13.5px;color:#6b5318;margin-top:20px}
+
+  /* 5W */
+  .w5-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  .w5-track{display:flex;flex-direction:column;gap:10px}
+  .w-item{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:var(--paper-2);cursor:pointer;transition:.22s;position:relative}
+  .w-item:hover{transform:translateX(4px);border-color:var(--brand)}
+  .w-item.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:var(--shadow-sm)}
+  .w-badge{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:20px;color:#fff;flex:none}
+  .w-item h4{font-size:15px}.w-item p{font-size:12px;color:var(--ink-3)}
+  .w-detail{padding:26px;min-height:330px}
+  .w-detail .wd-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .w-detail .wd-top .w-badge{width:50px;height:50px}
+  .w-detail h3{font-family:var(--serif);font-size:26px}
+  .w-detail .field{display:inline-block;font-size:11px;font-weight:800;color:var(--brand);background:var(--brand-soft);padding:4px 10px;border-radius:16px;margin-bottom:14px}
+  .w-detail p{font-size:14.5px;color:var(--ink-2);margin-bottom:14px}
+  .w-detail .q{font-size:13px;background:var(--paper);border:1px dashed var(--line);padding:12px 14px;border-radius:10px;color:var(--ink-2)}
+  .w-detail .q b{color:var(--teal)}
+
+  /* evolution timeline */
+  .evo{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .evo-card{padding:24px;position:relative;overflow:hidden;transition:.25s;cursor:default}
+  .evo-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .evo-card .yr{font-family:var(--serif);font-size:13px;color:var(--brand);font-weight:700;letter-spacing:1px}
+  .evo-card h4{font-size:18px;margin:8px 0 12px;font-family:var(--serif)}
+  .evo-card p{font-size:13.5px;color:var(--ink-2)}
+  .evo-card .arrowline{position:absolute;top:50%;right:-14px;width:26px;height:2px;background:var(--line);display:none}
+  .evo-card:not(:last-child) .arrowline{display:block}
+  .flow-svg{width:100%;height:auto;margin-top:18px}
+
+  /* theory tabs */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .tab{padding:10px 18px;border-radius:22px;border:1px solid var(--line);background:var(--paper-2);font-size:13.5px;font-weight:700;color:var(--ink-2);transition:.2s}
+  .tab:hover{border-color:var(--teal)}
+  .tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .theory-panel{display:none}
+  .theory-panel.on{display:block;animation:fadeUp .4s ease}
+  .theory-inner{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:28px;align-items:center}
+  .theory-inner h3{font-family:var(--serif);font-size:27px;margin-bottom:6px}
+  .theory-inner .en{font-size:11px;letter-spacing:2px;color:var(--ink-3);text-transform:uppercase;margin-bottom:18px}
+  .theory-inner p{font-size:14.5px;color:var(--ink-2);margin-bottom:14px}
+  .keypoints{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:12px}
+  .keypoints li{font-size:13.5px;color:var(--ink-2);padding-left:24px;position:relative}
+  .keypoints li::before{content:"◆";position:absolute;left:0;color:var(--teal);font-size:10px;top:3px}
+  .quote{font-family:var(--serif);font-size:16px;color:var(--brand);border-left:3px solid var(--brand);padding-left:14px;margin:16px 0;line-height:1.7}
+  .diagram{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .diagram svg{width:100%;height:auto;display:block}
+
+  /* spiral sim */
+  .sim{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .sim-stage{padding:22px;min-height:360px;display:flex;flex-direction:column}
+  .crowd{flex:1;display:grid;grid-template-columns:repeat(9,1fr);gap:9px;place-items:center;background:var(--paper);border-radius:12px;padding:18px;margin:14px 0;border:1px solid var(--line)}
+  .person{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:15px;transition:.5s cubic-bezier(.4,0,.2,1);border:2px solid transparent}
+  .person.majority{background:var(--blue);color:#fff}
+  .person.minority{background:var(--brand);color:#fff}
+  .person.silent{background:transparent;border-color:var(--line);color:var(--ink-3);opacity:.55}
+  .sim-controls{padding:24px;display:flex;flex-direction:column;gap:16px}
+  .sim-controls h4{font-family:var(--serif);font-size:20px}
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--line);padding:12px 14px;border-radius:12px;font-size:13px}
+  .switch{width:44px;height:24px;border-radius:20px;background:#cfd4da;position:relative;transition:.25s;flex:none}
+  .switch::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .switch.on{background:var(--teal)}
+  .switch.on::after{left:23px}
+  .stat-row{display:flex;gap:12px}
+  .stat{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .stat b{font-family:var(--serif);font-size:28px;display:block;line-height:1.2}
+  .stat span{font-size:11px;color:var(--ink-3)}
+  .stat.speak b{color:var(--brand)}.stat.hush b{color:var(--ink-3)}
+  .sim-msg{font-size:13px;color:var(--ink-2);background:var(--blue-soft);padding:12px 14px;border-radius:10px;min-height:66px;line-height:1.6}
+  .btn-row{display:flex;gap:10px}
+  .btn-row .btn{flex:1;justify-content:center;padding:12px 14px;font-size:13px}
+
+  /* agenda sim */
+  .agenda{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .agenda-chart{padding:24px}
+  .agenda-legend{display:flex;gap:18px;font-size:12px;color:var(--ink-2);margin-bottom:18px;flex-wrap:wrap}
+  .agenda-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .iss-row{margin-bottom:16px}
+  .iss-row .lab{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
+  .iss-row .lab b{color:var(--ink)}
+  .bars{display:flex;flex-direction:column;gap:4px}
+  .bar{height:11px;border-radius:6px;background:var(--paper);border:1px solid var(--line);overflow:hidden;position:relative}
+  .bar div{height:100%;border-radius:6px;transition:height .35s,width .35s;width:0}
+  .bar.media div{background:linear-gradient(90deg,var(--blue),#4a7ba6)}
+  .bar.public div{background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+  .agenda-side{padding:24px;display:flex;flex-direction:column;gap:16px}
+  .agenda-side h4{font-family:var(--serif);font-size:20px}
+  .slider-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .slider-box label{font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;margin-bottom:10px}
+  input[type=range]{width:100%;accent-color:var(--brand);cursor:pointer}
+  .fit{border-radius:12px;background:var(--teal-soft);padding:16px;text-align:center}
+  .fit b{font-family:var(--serif);font-size:36px;color:var(--teal);display:block;line-height:1.1}
+  .fit span{font-size:12px;color:var(--ink-2)}
+
+  /* encoding/decoding */
+  .decode{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .dc{padding:24px;transition:.25s;border-top:4px solid}
+  .dc:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .dc.d1{border-color:var(--blue)}.dc.d2{border-color:var(--gold)}.dc.d3{border-color:var(--brand)}
+  .dc .num{font-family:var(--serif);font-size:13px;color:var(--ink-3)}
+  .dc h4{font-size:19px;margin:8px 0 12px;font-family:var(--serif)}
+  .dc p{font-size:13.5px;color:var(--ink-2);margin-bottom:12px}
+  .dc .ex{font-size:12.5px;background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:11px 13px;color:var(--ink-2)}
+  .dc .ex b{color:var(--ink)}
+
+  /* video player */
+  .player{max-width:880px;margin:auto;overflow:hidden}
+  .screen{position:relative;aspect-ratio:16/9;background:linear-gradient(145deg,#fdf6ee,#f3efe7);display:grid;place-items:center;overflow:hidden}
+  .scene{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:6%}
+  .scene.on{display:flex;animation:fadeIn .5s ease}
+  .scene svg{width:100%;height:100%;max-height:100%}
+  .caption{position:absolute;bottom:8%;left:8%;right:8%;background:rgba(31,39,51,.9);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;text-align:center;line-height:1.6}
+  .play-overlay{position:absolute;inset:0;background:rgba(31,39,51,.42);display:grid;place-items:center;z-index:5;transition:.3s}
+  .play-overlay.hide{opacity:0;pointer-events:none}
+  .play-big{width:76px;height:76px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:26px;border:none;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.2s}
+  .play-big:hover{transform:scale(1.08)}
+  .play-overlay p{color:#fff;margin-top:12px;font-size:13px;text-align:center;font-weight:600}
+  .chapters{position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:4}
+  .chapter{font-size:10.5px;color:var(--ink-2);background:rgba(255,255,255,.85);padding:4px 9px;border-radius:14px;font-weight:700}
+  .chapter.on{background:var(--brand);color:#fff}
+  .controls{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--paper-2);border-top:1px solid var(--line)}
+  .ctrl-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;font-size:14px;color:var(--ink);flex:none;transition:.2s}
+  .ctrl-btn:hover{border-color:var(--brand);color:var(--brand)}
+  .track{flex:1;height:6px;border-radius:6px;background:var(--line);position:relative;cursor:pointer}
+  .track .fill{height:100%;border-radius:6px;background:var(--brand);width:0}
+  .track .knob{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--brand);transform:translate(-50%,-50%);left:0}
+  .time{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .video-note{font-size:12px;color:var(--ink-3);text-align:center;margin-top:12px}
+
+  /* quiz */
+  .quiz-wrap{max-width:760px;margin:auto}
+  .quiz{padding:28px}
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3);margin-bottom:18px}
+  .quiz-bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:22px}
+  .quiz-bar div{height:100%;background:var(--teal);width:20%;transition:.4s}
+  .q-title{font-family:var(--serif);font-size:21px;line-height:1.6;margin-bottom:20px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:14px;color:var(--ink);transition:.2s;display:flex;gap:12px;align-items:center}
+  .opt:hover{border-color:var(--teal)}
+  .opt .key{width:26px;height:26px;border-radius:8px;background:var(--paper-2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--ink-2);flex:none}
+  .opt.correct{border-color:var(--teal);background:var(--teal-soft)}
+  .opt.correct .key{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .opt.wrong{border-color:var(--brand);background:var(--brand-soft)}
+  .opt.wrong .key{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .opt.disabled{pointer-events:none;opacity:.75}
+  .explain{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--blue-soft);font-size:13.5px;color:var(--ink-2);display:none}
+  .explain.show{display:block;animation:fadeUp .3s}
+  .quiz-next{margin-top:20px;display:none}
+  .quiz-next.show{display:inline-flex}
+  .result{text-align:center;padding:30px 20px;display:none}
+  .result.show{display:block;animation:fadeUp .4s}
+  .result .score{font-family:var(--serif);font-size:64px;color:var(--brand);line-height:1}
+  .result h3{font-family:var(--serif);font-size:24px;margin:10px 0}
+  .result p{color:var(--ink-2);font-size:14px;margin-bottom:20px}
+
+  /* closing */
+  .closing{padding:70px 0;text-align:center}
+  .closing h2{font-size:32px}
+  .closing p{color:var(--ink-2);max-width:640px;margin:14px auto 24px;font-size:15px}
+  .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;text-align:left}
+  .fcard{padding:18px;font-size:13px;color:var(--ink-2)}
+  .fcard b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px;font-family:var(--serif)}
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-size:12px;color:var(--ink-3)}
+
+  /* animations */
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.1);opacity:0}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .reveal{opacity:0;transform:translateY(22px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.vis{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero-grid,.w5-grid,.theory-inner,.sim,.agenda{grid-template-columns:1fr}
+    .evo,.decode,.feature-grid{grid-template-columns:1fr 1fr}
+    .hero-art{max-width:340px}
+    .nav-links a{font-size:12px;padding:6px 9px}
+  }
+  @media(max-width:560px){
+    h1{font-size:36px}
+    section.block{padding:54px 0}
+    .evo,.decode,.feature-grid{grid-template-columns:1fr}
+    .crowd{grid-template-columns:repeat(7,1fr)}
+    .hero-meta{gap:18px}
+    .logo small{display:none}
+    .caption{font-size:12px}
+  }
+</style>
+</head>
+<body data-page-node-id="HlLd3zis9fvwIbHTGFF6ai">
+<div id="progress" data-page-node-id="Ty8PuGsH98V3NHA5YUYzFF"></div>
+
+<nav data-page-node-id="cZdMg4kaD1qW1bz5Eo8Vxi">
+  <div class="nav-in" data-page-node-id="J5673p2pcppvDUDtdFAqWQ">
+    <a class="logo" href="#top" data-page-node-id="shQvDSJFk7df11Xz1X7Hmr"><span class="mark" data-page-node-id="FlXnrRtmfgfbAF5h3J174S">传</span><span data-page-node-id="aGDZHsmmOz5Sk5gZKxenlX">传播学互动实验室<small data-page-node-id="BKiZG9aXQ31ywpU8GBEkvA">COMMUNICATION LAB</small></span></a>
+    <div class="nav-links" id="navLinks" data-page-node-id="mjOuT0HfbgRoMoPmaiEZ7V">
+      <a href="#w5" data-page-node-id="Q44gZeGkY0dJOfVsVEnHr2">5W模式</a>
+      <a href="#evo" data-page-node-id="SzDK2NNY2dOv0iAtXpvv5g">模式演进</a>
+      <a href="#theory" data-page-node-id="idAxSzFTp0PZMqr6bmH6MC">效果理论</a>
+      <a href="#spiral" data-page-node-id="7HxFSpunIG0TW6c9i66hY2">螺旋实验</a>
+      <a href="#agenda" data-page-node-id="hGRCTfvuNWuEKQ6xUoErMp">议程实验</a>
+      <a href="#decode" data-page-node-id="u3mPiiRdLWMbHoCZFHFc5I">编码解码</a>
+      <a href="#video" data-page-node-id="i2n8Yz2qBDtjbYLdB1AjNs">微视频</a>
+      <a href="#quiz" data-page-node-id="0FBcbyLQiq48ORuPR97EZ6">小测验</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" data-page-node-id="NQkqVUPVOomG6LvXN7naPW">
+  <div class="wrap hero-grid" data-page-node-id="DDQV3vjQpm6s8eMAxxulPX">
+    <div data-page-node-id="P48moCPaHw1p0azATYemoY">
+      <span class="eyebrow" data-page-node-id="yl581dCT2V2vvQpFRVfMwW"><span class="dot" data-page-node-id="9NwGTyJyAqcMRQsTE5Bul4"></span> VIBE CODING · 交互知识讲解</span>
+      <h1 data-page-node-id="HtCk5NIxDmbE4sFEMMwon9">看见<span class="hl" data-page-node-id="a5ykFK1r8TPNNG5QjEyevn">传播</span>的<br data-page-node-id="YFpp156zr7IXXA8LVKACpf"/>隐形脉络</h1>
+      <p class="lead" data-page-node-id="ZYttEeRb9egFRPu60YKUx9">消息如何从一个人抵达另一个人？媒介如何悄悄改变我们关注什么、说什么？这一次，不只读定义——用 <b data-page-node-id="RRIBl2SYcPRc2msvZrr9wB">可点击、可拖动、可播放</b> 的交互，亲手拆解传播学最核心的六个理论。</p>
+      <div class="hero-actions" data-page-node-id="oQPvMaKTioDdGcmWkvGXMR">
+        <a href="#w5" class="btn btn-primary" data-page-node-id="Re0usfALDTwVDNkHyWgTvC">开始探索 <span data-page-node-id="lWJfgBp0XNFor5t7NXKMR5">→</span></a>
+        <a href="#video" class="btn btn-ghost" data-page-node-id="d4x8PgPv2OH80Ry8xZjlAF">▶ 播放 3 分钟讲解</a>
+      </div>
+      <div class="hero-meta" data-page-node-id="cSmVbI92zCEKxLJafCbeC3">
+        <div data-page-node-id="6jxCTd8q7S8OJnPo0926eJ"><b data-page-node-id="lYHBvlsVJlxfFKHzLNCDe9">6</b>核心理论</div>
+        <div data-page-node-id="Ps4OA7BP3ea6HaNvCnNBBB"><b data-page-node-id="sYKIke1iJoYfZAfv6PnCOH">3</b>互动实验</div>
+        <div data-page-node-id="UNlK3SP9PAFKbu0u4ONLRi"><b data-page-node-id="DHaDYJGSCSROxka9TevIG9">1</b>动画微视频</div>
+        <div data-page-node-id="2VaCAq9VrGPBd30WiTonEO"><b data-page-node-id="C9HRmFUH1jzGSwqTvfX5ZI">5</b>道随堂测验</div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true" data-page-node-id="f30CK2OqbyxYr3ITrcXdjF">
+      <div class="core" data-page-node-id="DO5d1amPuGyFiNR3R3zYik"><div data-page-node-id="LHBwCuEWhIl1RERIrXSQSi"><span data-page-node-id="btOJLdpHIR2ZczrG1uK7pZ">传播</span><small data-page-node-id="fpCLyxbv8JKm4difdjaqZJ">COMMUNICATE</small></div></div>
+      <div class="pulse" data-page-node-id="TvKdG75kJEghl9zsmWFCx0"></div>
+      <div class="orbit spin-slow" data-page-node-id="hO4xHsXt3KYMTVk9uuhtcQ"><div class="ring r1" data-page-node-id="N638mT5iILmV2zl8ed6KmA"><span class="node n-brand" data-page-node-id="cA8zoKfsfigOc8dsQ81KOZ"></span></div></div>
+      <div class="orbit spin-rev" data-page-node-id="vHGBUgOfxTAYiXkStHI0qH"><div class="ring r2 dash" data-page-node-id="MxJV5adI2MgC1sqUMc7YQ4"><span class="node n-teal" data-page-node-id="tqBER51pIxbvgCsSDJTPca"></span></div></div>
+      <div class="orbit spin-slow" data-page-node-id="lFZrZszHvPuhptQ9WvKlIg"><div class="ring r3" data-page-node-id="TcLSoJuJaXVoCp0XjYXPmc"><span class="node n-blue" data-page-node-id="1LhzwR8T3vQotTtnRuA9KH"></span></div></div>
+      <span class="float-tag ft1" data-page-node-id="gYogM8H5APzg2pzjr6asJD">信源 · Source</span>
+      <span class="float-tag ft2" data-page-node-id="BTtid38L3ozLLiJ97f4Wev">受众 · Audience</span>
+      <span class="float-tag ft3" data-page-node-id="pgxfYS0CisU7OP90R8lNHZ">反馈 · Feedback</span>
+    </div>
+  </div>
+</header>
+
+<!-- 5W -->
+<section class="block" id="w5" data-page-node-id="Nj2sTl1UyAaXLh8JLsmZjY">
+  <div class="wrap" data-page-node-id="RfBmp589o0Zc6MrYWCAIQz">
+    <div class="sec-head reveal" data-page-node-id="oPgOdUcKI87WskxYfSe8CD">
+      <div class="kicker" data-page-node-id="IrUFj8rhbF3fgqAEnRLEU8">01 · 基础框架</div>
+      <h2 data-page-node-id="jcpoMXMCeCjZSDHKRFJxVB">传播的骨架：拉斯韦尔 5W 模式</h2>
+      <p class="sec-desc" data-page-node-id="EQoe9AhT0D6ui4V4pgHECF">1948 年，政治学家哈罗德·拉斯韦尔提出：传播就是「谁 → 说什么 → 通过什么渠道 → 向谁 → 有什么效果」。一句话，定下了传播学研究的五大领域。点击左侧任意一环，看看它背后的问题。</p>
+      <div class="tag-row" data-page-node-id="rICMPCd0l7EnxlGI2P9Aad"><span class="tag" data-page-node-id="cYwAC75Dx3Te8kws1bbJWi">哈罗德·拉斯韦尔</span><span class="tag" data-page-node-id="hSAPyn0XIKBzVjaHACFu0w">1948</span><span class="tag" data-page-node-id="Cd64p1vror72KOJbt8lTPm">直线模式</span><span class="tag" data-page-node-id="QPAyLqPuLCkBFtfe0xvPuO">五大研究 field</span></div>
+    </div>
+    <div class="w5-grid reveal" data-page-node-id="KjnCLhymRmzlrmZS1PNzXi">
+      <div class="w5-track" id="w5track" data-page-node-id="qwi0YrIPmUU15pQku4FVsV"></div>
+      <div class="card w-detail" id="w5detail" data-page-node-id="v9fXzgljpXgn7BOUBOuhz7"></div>
+    </div>
+  </div>
+</section>
+
+<!-- evolution -->
+<section class="block" id="evo" data-page-node-id="aGhiAeNkuG18wejshuUORK">
+  <div class="wrap" data-page-node-id="n4YrGn5Lj5YeSAPmNDCN19">
+    <div class="sec-head reveal" data-page-node-id="7QFrJFg4w9jEkyofNMtyUz">
+      <div class="kicker" data-page-node-id="KPewoEo4kCtnyiSehVkKtH">02 · 模型演进</div>
+      <h2 data-page-node-id="mI4dyBRBz8IiR1unCtLOSA">从「一条线」到「一张网」</h2>
+      <p class="sec-desc" data-page-node-id="o0gJMUjCCSJuCyDYOB5Rq2">传播模型不是一成不变的。人们逐渐意识到：传播不是单向的注射，而是有噪音、有反馈、双方都在编码解码的动态过程。三个里程碑，串起这条演进之路。</p>
+    </div>
+    <div class="evo reveal" data-page-node-id="9vo59qO4NUER70THEqTCxC">
+      <div class="card evo-card" data-page-node-id="1TJZuLVenvOB5mvduyFG7k">
+        <span class="yr" data-page-node-id="zTOKt3P2SW7F8ovUDMHMRG">1948 — 1949</span>
+        <h4 data-page-node-id="c4mSqS2zzYuBvkAHBxh7KD">直线模式</h4>
+        <p data-page-node-id="EWxsWAluQtFyNjeFDRYlyR">拉斯韦尔 5W、香农–韦弗数学通信模式。第一次把传播拆成可分析的环节，还引入了关键的「噪音」概念。</p>
+        <svg class="flow-svg" viewBox="0 0 300 60" data-page-node-id="tP1BY5r557383vShlvUQhK"><line x1="10" y1="30" x2="285" y2="30" stroke="#cbd2da" stroke-width="2" data-page-node-id="r9WmktkNbG1SyRvpooOVjj"/><circle cx="30" cy="30" r="9" fill="#2c5d86" data-page-node-id="zhJLSLyz6RCBafswifZfe0"/><circle cx="110" cy="30" r="9" fill="#2c5d86" data-page-node-id="c7E3G5jUNuIZYATxIKZSqD"/><circle cx="190" cy="30" r="9" fill="#c8552f" data-page-node-id="RfWEl4unKHmpxsEyOKA2so"/><circle cx="270" cy="30" r="9" fill="#1f7a6d" data-page-node-id="r00t2VsZFi2JX91UFdfeSU"/><text x="190" y="12" font-size="9" fill="#c8552f" text-anchor="middle" data-page-node-id="E5VUkU2n1NjGzBcpBpC7Fg">噪音</text></svg>
+        <div class="arrowline" data-page-node-id="8ndeWWmlwKJ21tFdeX387V"></div>
+      </div>
+      <div class="card evo-card" data-page-node-id="1YrFVsIjPJpCHoUkHTPzbx">
+        <span class="yr" data-page-node-id="a5aJJoqfIu2JssHqcBuOzO">1954</span>
+        <h4 data-page-node-id="l1U7BNUvzTvdzkH8rfccd0">循环互动模式</h4>
+        <p data-page-node-id="P8DIGFFX5ho8BbprRRwf2H">奥斯古德–施拉姆提出：传播双方都是主体，轮流担当编码者、解码者、解释者。传播从此有了「反馈」与「循环」。</p>
+        <svg class="flow-svg" viewBox="0 0 300 60" data-page-node-id="W8A33DUeagGS2zAJcaQb4L"><path d="M40 40 Q150 -10 260 40" fill="none" stroke="#2c5d86" stroke-width="2" data-page-node-id="TIUckOKg0Zj52fgzFwIjgi"/><path d="M260 20 Q150 70 40 20" fill="none" stroke="#1f7a6d" stroke-width="2" stroke-dasharray="4 4" data-page-node-id="NvHHx49sdstleedOWewt7D"/><circle cx="40" cy="30" r="9" fill="#2c5d86" data-page-node-id="cg4xxbm1DQh7ojr7Ijq8JJ"/><circle cx="260" cy="30" r="9" fill="#1f7a6d" data-page-node-id="EGk4vlGYVJa25fwr16BPCE"/></svg>
+        <div class="arrowline" data-page-node-id="IAkSogez93bAUPH59cFVzK"></div>
+      </div>
+      <div class="card evo-card" data-page-node-id="XYfC2VKDXaLeIT3vmUuwTS">
+        <span class="yr" data-page-node-id="BGdz74XPZrA2SjMyKpuY59">1960s — 至今</span>
+        <h4 data-page-node-id="XmBw2Rb5fC9wUDwzc6cHxW"> integrative 大众传播模式</h4>
+        <p data-page-node-id="fp3eaEOztUAjnE9zQUhfVr">施拉姆大众传播模式、德弗勒互动模式等把「媒介组织」「受众反馈」「贯穿全程的噪音」都纳入其中，更贴近真实的传播现场。</p>
+        <svg class="flow-svg" viewBox="0 0 300 60" data-page-node-id="fvHyCnjKYIZGdS54eWfI4F"><rect x="18" y="18" width="52" height="24" rx="6" fill="#e6eef5" stroke="#2c5d86" data-page-node-id="PBnKZzOfd8wEA28yER5zZV"/><rect x="124" y="18" width="52" height="24" rx="6" fill="#fbece2" stroke="#c8552f" data-page-node-id="dOtrZHh0w0Ah8MnZeCSRVL"/><rect x="230" y="18" width="52" height="24" rx="6" fill="#e4f2ee" stroke="#1f7a6d" data-page-node-id="WChmiJJOMoMxh2WGTnY8fE"/><line x1="70" y1="30" x2="122" y2="30" stroke="#888" stroke-width="2" data-page-node-id="Tf46oWgnYqTaRF2jdY13Sk"/><line x1="176" y1="30" x2="228" y2="30" stroke="#888" stroke-width="2" data-page-node-id="eK3Ahd9NDMCV70ooCUzfJ7"/><path d="M256 46 Q150 66 44 46" fill="none" stroke="#b8892b" stroke-width="1.6" stroke-dasharray="3 3" data-page-node-id="P31YxSiR6YeEczULNcEWim"/></svg>
+      </div>
+    </div>
+    <div class="note reveal" data-page-node-id="SwOleV4tM3YqfTRLHIQKhL">💡 <b data-page-node-id="PHW11kGHf7HNRg6GVV0bLL">要点：</b>直线模式回答「传播经过哪些环节」；循环模式补上了被忽略的「反馈」；整合模式则提醒我们——噪音与语境贯穿传播始终。</div>
+  </div>
+</section>
+
+<!-- theories -->
+<section class="block" id="theory" data-page-node-id="HHnUY1S8DXxHgNHvL1lnVU">
+  <div class="wrap" data-page-node-id="oDPvHwpfzUNreMWK8hDWNF">
+    <div class="sec-head reveal" data-page-node-id="QA8DFr1L2nDJ3CI7o298JZ">
+      <div class="kicker" data-page-node-id="krM2QLCUHYc0OOKKSTiMoS">03 · 效果研究</div>
+      <h2 data-page-node-id="LCevVlu4ATdnMA9wSm9POu">媒介到底「对我们做了什么」？</h2>
+      <p class="sec-desc" data-page-node-id="VUAo5h5bbxHRJPJomTpgrY">这是传播学最核心的问题之一。答案经历了三次转向：从「媒介无所不能」到「媒介效果有限」，再到「媒介在宏观层面深刻塑造我们」。点选标签，逐一对照。</p>
+    </div>
+    <div class="tabs reveal" id="theoryTabs" data-page-node-id="g837i4As6QN5m0r2XsVFle">
+      <button class="tab on" data-t="0" data-page-node-id="hN1Ag9YvKmBvI4Ci0122xH">① 枪弹论 / 强效果</button>
+      <button class="tab" data-t="1" data-page-node-id="7ssAt92rayA8EdOgpA9kAE">② 有限效果论</button>
+      <button class="tab" data-t="2" data-page-node-id="2EVj45jB9x0zeg0A1yGmYq">③ 宏观强效果</button>
+      <button class="tab" data-t="3" data-page-node-id="vDYLHNJBWht1a3r4KQuO60">④ 使用与满足</button>
+    </div>
+
+    <div class="theory-panel on card" id="tp0" data-page-node-id="L0RjuhRHrIf0dA0W2XqJTA">
+      <div class="theory-inner" data-page-node-id="6MFBZ3GTQFuxta0KQ0vav2">
+        <div data-page-node-id="9CaSJJLzUSAmBnbMmVyh1y">
+          <h3 data-page-node-id="q5XIcigsIaT1YmyTYKT7wG">枪弹论（魔弹论 / 皮下注射论）</h3>
+          <div class="en" data-page-node-id="AA1JKiZA6R7VzzC5c9E7Ue">Hypodermic Needle / Bullet Theory · 1920s–1940s</div>
+          <p data-page-node-id="BfKi51EzgbRMIolxrmkmjv">早期效果观认为：媒介像子弹一样，把信息直接「射入」被动的受众，可以立刻、强大、统一地改变人的态度与行为。</p>
+          <div class="quote" data-page-node-id="FIKpRQoOOLFguuAdtMGFzz">「媒介刺激 → 受众反应」，中间几乎没有阻力。</div>
+          <ul class="keypoints" data-page-node-id="hdkdsgNAuLAreZKX5F87Fe"><li data-page-node-id="o8lkKm1adjDgcZvJOA9UA2">受众被视为孤立、被动、易受影响的大众</li><li data-page-node-id="XPxzy7d2dOKq4kSAC8hXiI">代表背景：一战宣传研究、电影对儿童影响研究</li><li data-page-node-id="rnQs8yBDRDmbDDS32KfyRP">后来被实证研究推翻，成为效果研究的起点</li></ul>
+        </div>
+        <div class="diagram" data-page-node-id="dxvvNOmbPIq2feMTv9Vz97">
+          <svg viewBox="0 0 360 220" data-page-node-id="PVbcaj6N4n7svmgKhET7PL">
+            <rect x="14" y="86" width="76" height="48" rx="10" fill="#e6eef5" stroke="#2c5d86" stroke-width="2" data-page-node-id="pfWlvDH8YesYDAV0kzlOpD"/>
+            <text x="52" y="115" font-size="14" text-anchor="middle" fill="#2c5d86" font-weight="700" data-page-node-id="81NgGdGmpbB7OAKv6iKS5b">媒介</text>
+            <path d="M95 110 L235 110" stroke="#c8552f" stroke-width="3" marker-end="url(#ar)" data-page-node-id="OoJViFbn8qpXDmFB4zyFPS"/>
+            <circle cx="150" cy="110" r="6" fill="#c8552f" data-page-node-id="wgXIt8yfcJgrnVOD2DYRdQ"/><circle cx="185" cy="110" r="6" fill="#c8552f" data-page-node-id="yJrxccIZVHZgXUBRzFDjOP"/><circle cx="220" cy="110" r="6" fill="#c8552f" data-page-node-id="DE183HBvzqZ1ib4ikGyTgQ"/>
+            <g fill="#4d5766" data-page-node-id="8hPtZND7grc6H18bqgIOj2"><circle cx="290" cy="80" r="14" data-page-node-id="E1EFRlmh40L7yWPSGJaTc4"/><circle cx="325" cy="110" r="14" data-page-node-id="3FDVkxK15K35W5MivIIMKQ"/><circle cx="290" cy="145" r="14" data-page-node-id="vVc8KkxQahu7gBre0gTBto"/></g>
+            <text x="300" y="200" font-size="12" text-anchor="middle" fill="#7d8796" data-page-node-id="wEEvTENoDSFks3XrWJSLwZ">被动受众</text>
+            <defs data-page-node-id="19NdBiLHIZKucJH8u1IC2v"><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" data-page-node-id="eFM5QDSiGmEEZc6fLJGBH3"><path d="M0 0 L6 3 L0 6" fill="#c8552f" data-page-node-id="cIeFQleUE5NK1bvzqFt22D"/></marker></defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="theory-panel card" id="tp1" data-page-node-id="DcdVZpnEh3itgarCltgQpU">
+      <div class="theory-inner" data-page-node-id="LZOf31FlMlxTn1g11cW2J6">
+        <div data-page-node-id="JVp7aaAlKKkT4jWSptq0xr">
+          <h3 data-page-node-id="nj1xdwnb3wwDZCN8AuJP9B">有限效果论</h3>
+          <div class="en" data-page-node-id="ALIHJQjZwJD2pXbi1rrD9B">Limited Effects · 1940s–1960s</div>
+          <p data-page-node-id="a0tQCr6M4a0oSAdVcOAlR0">拉扎斯菲尔德《人民的选择》发现：媒介多半只是「强化」既有立场，而非改变它。人际网络与「意见领袖」从中斡旋，形成两级传播。</p>
+          <div class="quote" data-page-node-id="UDAjQCfS4hr701VWtOVXbq">「两级传播」：媒介 → 意见领袖 → 广大受众。</div>
+          <ul class="keypoints" data-page-node-id="zPh3OEms3HHZ72viFg09Pu"><li data-page-node-id="3CgRs3wpKRBQsb2QnooWU0">选择性接触、选择性理解、选择性记忆削弱了媒介效果</li><li data-page-node-id="nSnFNFnPb9yAL1JHHIz4Zi">意见领袖在人际传播中起中介作用</li><li data-page-node-id="Ofq5vwcBVkXPJQqx6PlhdK">卡茨「使用与满足」把焦点从「媒介对人」转向「人对媒介」</li></ul>
+        </div>
+        <div class="diagram" data-page-node-id="pIYkQmJXVKH48CtrN8PsWQ">
+          <svg viewBox="0 0 360 220" data-page-node-id="x6yUoCw4hd9Yd7RPXcmhHr">
+            <circle cx="60" cy="110" r="30" fill="#e6eef5" stroke="#2c5d86" stroke-width="2" data-page-node-id="viLohQCWrM8TKRYL9JV3mc"/><text x="60" y="115" font-size="12" text-anchor="middle" fill="#2c5d86" data-page-node-id="KVuGAVPtRmkrIZnE02yg7D">媒介</text>
+            <circle cx="180" cy="110" r="30" fill="#fbece2" stroke="#c8552f" stroke-width="2" data-page-node-id="nbIvqS6PyQIWuAJ3dGjPbQ"/><text x="180" y="108" font-size="11" text-anchor="middle" fill="#c8552f" data-page-node-id="dmcuuFIGmPrkbbnS5lF7Bu">意见</text><text x="180" y="122" font-size="11" text-anchor="middle" fill="#c8552f" data-page-node-id="VzgdGvEj2YFhvMdkX2rIx8">领袖</text>
+            <path d="M92 110 L146 110" stroke="#2c5d86" stroke-width="2" marker-end="url(#ar2)" data-page-node-id="3582tOlm6qIre4vGSJ3sOR"/>
+            <g fill="#4d5766" data-page-node-id="pk8WQm6BhwhRQfkFqHp5Ec"><circle cx="290" cy="60" r="12" data-page-node-id="e6AKbW7DOWMvDDIyKOZdWm"/><circle cx="310" cy="100" r="12" data-page-node-id="8ENJKacap1rcFvhD3lqqs2"/><circle cx="290" cy="140" r="12" data-page-node-id="YyUwSSoO4rwUVuzejC3BR5"/><circle cx="315" cy="175" r="12" data-page-node-id="mqJa85gTFTeJhsCI0mAaw6"/></g>
+            <path d="M210 105 L278 62 M210 110 L298 100 M210 115 L278 138 M210 120 L303 172" stroke="#c8552f" stroke-width="1.6" stroke-dasharray="4 3" data-page-node-id="AHSNebHngNSEimFLwODCpT"/>
+            <defs data-page-node-id="rv4Gjp8Jq3MUUSZCZ5eZLA"><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" data-page-node-id="fgiHdNRYe85QT2baWVpYtP"><path d="M0 0 L6 3 L0 6" fill="#2c5d86" data-page-node-id="Yxvuf7cLDqgGLeyP8CA63s"/></marker></defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="theory-panel card" id="tp2" data-page-node-id="1jdvrqXW7NkMvCBZOaQIF0">
+      <div class="theory-inner" data-page-node-id="BgoXPflXWBGiL0hoep2sB9">
+        <div data-page-node-id="9USYBrcrzaTWalfSgC3D8L">
+          <h3 data-page-node-id="WgWABfVKttKr7xGQ7UJsX9">宏观强效果论</h3>
+          <div class="en" data-page-node-id="SLnRaEKGmjZOLoGTizYDQw">Strong Effects Revisited · 1970s–</div>
+          <p data-page-node-id="FpSnIOAXj9h82404H74BrO">研究视角回到宏观与长期：媒介未必立刻改变态度，却能设定议题、建构现实、塑造价值观。代表理论有议程设置、沉默的螺旋、涵化理论、知识沟。</p>
+          <div class="quote" data-page-node-id="ZoOu4Qd9983KYpBUPcd9Gi">「媒介不能告诉我们怎么想，却能告诉我们想什么。」—— 伯纳德·科恩</div>
+          <ul class="keypoints" data-page-node-id="RrBvJBAN6xHwYUu3ExZTCU"><li data-page-node-id="IRhtXHgcbBDTfZszAbKdQy">议程设置：媒介突出哪些议题，公众就关注哪些议题</li><li data-page-node-id="LAQqqDU697KMCSLebGL0YQ">沉默的螺旋：害怕孤立，让少数意见越来越沉默</li><li data-page-node-id="u09d2CENJyYkEBbSYQ9HTL">效果从「短期态度改变」转向「长期认知建构」</li></ul>
+        </div>
+        <div class="diagram" data-page-node-id="y14JyenaKHZAfqtN6qND6j">
+          <svg viewBox="0 0 360 220" data-page-node-id="0FcCcC3pxzxNnH3BHat4qS">
+            <text x="40" y="40" font-size="11" fill="#7d8796" data-page-node-id="XXOrTTFgXXMEZS6CmXbEH8">媒介议程</text>
+            <rect x="40" y="52" width="26" height="86" fill="#2c5d86" rx="4" data-page-node-id="gPOjgay0uhVFD7KuRqnO7N"/><rect x="74" y="88" width="26" height="50" fill="#2c5d86" rx="4" opacity=".7" data-page-node-id="2cwjLb0U8ap2GCbSL27m9J"/><rect x="108" y="104" width="26" height="34" fill="#2c5d86" rx="4" opacity=".5" data-page-node-id="wH9laxTJBX4GoNpp6NIWcx"/>
+            <text x="220" y="40" font-size="11" fill="#7d8796" data-page-node-id="D1uPPqJAJ5Mc2i3GsRSLej">公众议程</text>
+            <rect x="220" y="66" width="26" height="72" fill="#c8552f" rx="4" data-page-node-id="vTW2eoooCsbe4hgs0XyoXs"/><rect x="254" y="96" width="26" height="42" fill="#c8552f" rx="4" opacity=".7" data-page-node-id="LfRHDHWTOEHdnx2rDavfJm"/><rect x="288" y="110" width="26" height="28" fill="#c8552f" rx="4" opacity=".5" data-page-node-id="rSEiw2ZrJRLQeSFemC4JNm"/>
+            <path d="M150 100 Q190 70 214 96" fill="none" stroke="#b8892b" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar3)" data-page-node-id="aQ7FpuVL18kpMHpohrRtYv"/>
+            <text x="182" y="78" font-size="10" fill="#b8892b" text-anchor="middle" data-page-node-id="W7PyeCaS60WgOGxxKry0b2">转移</text>
+            <defs data-page-node-id="ODHiKX5ZhBjgjfvhPopp1g"><marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" data-page-node-id="Dz70qXt4GBAZruq18ZYTcC"><path d="M0 0 L6 3 L0 6" fill="#b8892b" data-page-node-id="LfLrYD5Be9zA1uXYLUdY76"/></marker></defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="theory-panel card" id="tp3" data-page-node-id="CUvDvhFIBBeudlP62MJR93">
+      <div class="theory-inner" data-page-node-id="ANH16KhF5QBrpZafgR6gXO">
+        <div data-page-node-id="UEDHBZioiVruf315G8pNAU">
+          <h3 data-page-node-id="49uxmogTHdZK3dS6DPLO1p">使用与满足</h3>
+          <div class="en" data-page-node-id="K9qNE3Iq7ODVGDSl9ryiHx">Uses & Gratifications · 卡茨等</div>
+          <p data-page-node-id="yQcRPeF4EOl0sSEgipx9zG">一个根本性的视角反转：不问「媒介对人们做了什么」，而问「人们用媒介做了什么」。受众是主动的，他们基于需求选择媒介。</p>
+          <div class="quote" data-page-node-id="pyMvOn2fbylfYXRnEbq2RV">受众不是靶子，而是带着需求主动「取用」媒介的人。</div>
+          <ul class="keypoints" data-page-node-id="Irn5FgAu76ZhGEaSY73vEB"><li data-page-node-id="gvfoqlRzOLNgN6zSHvwsIY">认知需求：获取信息、理解世界</li><li data-page-node-id="16CJYO7OWW1PHk9CfBaZGx">情感需求：娱乐、审美、情绪宣泄</li><li data-page-node-id="Iu5NtZoCaoDFcLRFkjReFG">个人整合需求：强化自我认同、确认价值观</li><li data-page-node-id="LNrE5wxENnQb9f998q2H9Z">社会整合需求：与他人建立联系、获得归属感</li><li data-page-node-id="GTcpnwheOZpwmOKYIKDHJP">缓解压力与逃避需求</li></ul>
+        </div>
+        <div class="diagram" data-page-node-id="Lr6H4UhD9Mid8fGMfXLQ6c">
+          <svg viewBox="0 0 360 220" data-page-node-id="Fs9e9pharOkf31SenXQAcY">
+            <circle cx="180" cy="110" r="46" fill="#e4f2ee" stroke="#1f7a6d" stroke-width="2" data-page-node-id="KDw64VzeAkaeutT1GtwtaP"/><text x="180" y="106" font-size="13" text-anchor="middle" fill="#1f7a6d" font-weight="700" data-page-node-id="UGYP7oG0gWz8hPRY438hJB">主动受众</text><text x="180" y="124" font-size="10" text-anchor="middle" fill="#1f7a6d" data-page-node-id="9PEQe4foGDiXAoBRHudzx5">需求驱动</text>
+            <g font-size="11" fill="#4d5766" data-page-node-id="qV9TaGTJCVUYKiQAmQGQoQ">
+              <rect x="18" y="30" width="80" height="30" rx="8" fill="#fff" stroke="#cfd6de" data-page-node-id="c7us1r1ScU2V5mMyo1IcXT"/><text x="58" y="49" text-anchor="middle" data-page-node-id="XRwAlewDPC5KbL0ndU25YG">认知需求</text>
+              <rect x="262" y="30" width="80" height="30" rx="8" fill="#fff" stroke="#cfd6de" data-page-node-id="1qrANrxjtGHAysmMRN4EQ8"/><text x="302" y="49" text-anchor="middle" data-page-node-id="Wm9a63Soto8P1YUDJzQBo8">情感需求</text>
+              <rect x="18" y="160" width="80" height="30" rx="8" fill="#fff" stroke="#cfd6de" data-page-node-id="wgVRSsscO4DWaJ5FDujYX8"/><text x="58" y="179" text-anchor="middle" data-page-node-id="dU8EixuHOeO97sipmsu0bm">社会整合</text>
+              <rect x="262" y="160" width="80" height="30" rx="8" fill="#fff" stroke="#cfd6de" data-page-node-id="XS1z3zEahr7Y9i2oX2Atwx"/><text x="302" y="179" text-anchor="middle" data-page-node-id="A5UPTDvLNolZnHyI097G9D">缓解压力</text>
+            </g>
+            <g stroke="#1f7a6d" stroke-width="1.6" stroke-dasharray="3 3" data-page-node-id="2n2dJbQA76AxJRJVZObAkN"><line x1="98" y1="45" x2="140" y2="85" data-page-node-id="NVn5t4ilu7BCS1WTZRSyFO"/><line x1="262" y1="45" x2="220" y2="85" data-page-node-id="WvZy7WhwArDSUE0ORdi2xT"/><line x1="98" y1="175" x2="140" y2="135" data-page-node-id="3jBeGwbLzgAqSl4TI4Tw1z"/><line x1="262" y1="175" x2="220" y2="135" data-page-node-id="6zQEW9cn9toUxnaUn0T7Fl"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- spiral sim -->
+<section class="block" id="spiral" data-page-node-id="I2STlUzO9TARDgM2vjglvE">
+  <div class="wrap" data-page-node-id="1wU44tzV2NUB3WdZTp481J">
+    <div class="sec-head reveal" data-page-node-id="HC9rCVRZye9kf8pJsAvVr0">
+      <div class="kicker" data-page-node-id="VaEgsPoNIZsMbzxLtZ6gqv">04 · 互动实验一</div>
+      <h2 data-page-node-id="NQ6pWXQsX9eWwjiziHPXFY">沉默的螺旋：为什么大家都不说话了？</h2>
+      <p class="sec-desc" data-page-node-id="7YHvNjzB2uMz87WX7DxF1m">伊丽莎白·诺依曼发现：当人感到自己的观点属于少数，会因「害怕孤立」而选择沉默；沉默又让多数意见显得更强大，于是更多人沉默……形成一个不断下沉的螺旋。点击「开始模拟」，亲眼看着它发生。</p>
+    </div>
+    <div class="sim reveal" data-page-node-id="rjv3eb340pwcWrnxtSxaLM">
+      <div class="card sim-stage" data-page-node-id="AMmuB9JpplVGsf8ThXNuKT">
+        <div style="display:flex;justify-content:space-between;align-items:center" data-page-node-id="Sa59zTtTGlGtKzFinsLGjw">
+          <b style="font-size:13px;color:var(--ink-2)" data-page-node-id="pUitSreoLKlyZO0NONALvw">群体意见气候（每人是一个圆点）</b>
+          <span style="font-size:11px;color:var(--ink-3)" data-page-node-id="smiZu0ohVH5VFpVfONzCH2">● 蓝=多数　● 橙=少数　○ 灰=沉默</span>
+        </div>
+        <div class="crowd" id="crowd" data-page-node-id="UJX9R2v7zIQOSOOq3I5W0r"></div>
+        <div class="stat-row" data-page-node-id="OxWnooGvpkWA4DgsMwJMTD">
+          <div class="stat speak" data-page-node-id="8iAdJ1vN37sDJoScw7DuzO"><b id="speakN" data-page-node-id="EyQPMIE2GGls6Z60DXeL6K">18</b><span data-page-node-id="zbwLI5Gudbj4PkMhBWDRe7">公开表达者</span></div>
+          <div class="stat hush" data-page-node-id="R7LUqIjk1b8ka8CiTCMpFM"><b id="hushN" data-page-node-id="1iL8jVMc6MNS6q27WyXsBj">0</b><span data-page-node-id="gJSbEVbHa7mUCskrK4BIS1">沉默者</span></div>
+          <div class="stat" data-page-node-id="FiEmbHUs9CIA1YHTLJoAEa"><b id="roundN" data-page-node-id="KdbDiJtH6oyJtB4rCW45DE">0</b><span data-page-node-id="TqXFQ9hw5KboWGGhSui4Zz">模拟轮次</span></div>
+        </div>
+      </div>
+      <div class="card sim-controls" data-page-node-id="kiHuUfpdA6ARlw02hwCqap">
+        <h4 data-page-node-id="laJocTZLrNtuCpbAtqqJSr">调一调，看一看</h4>
+        <div class="toggle-row" data-page-node-id="2bMXuFLrCss0EMz17iBuw7"><span data-page-node-id="0lv5c0Ei3DceXJa2WzXcmg">匿名环境（降低孤立恐惧）</span><div class="switch" id="anonSwitch" data-page-node-id="N2wQ9OCQfTsJUw9o2aVrkp"></div></div>
+        <div class="sim-msg" id="simMsg" data-page-node-id="y48bBQoMQoschibALWRwnh">准备好后点击「开始模拟」。橙色圆点代表持少数意见的人——观察他们的变化。</div>
+        <div class="btn-row" data-page-node-id="UXnoVtoAKxYHDhR0V6J0HH">
+          <button class="btn btn-primary" id="spiralStart" data-page-node-id="mqSNwjGMODrXnkuG3v3BgZ">▶ 开始模拟</button>
+          <button class="btn btn-ghost" id="spiralReset" data-page-node-id="o4mMR75K5TP0F9MzGABGDK">↺ 重置</button>
+        </div>
+        <div class="note" style="margin-top:2px" data-page-node-id="zVCLRbT3UcqslVsRLC6nKp">🔍 <b data-page-node-id="PFUjc4NqHaOtRJPu5KvN5Q">试试看：</b>打开「匿名环境」再模拟一次。恐惧变小，螺旋还会转得那么快吗？这正是网络匿名性带来的争议。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- agenda sim -->
+<section class="block" id="agenda" data-page-node-id="oyIRfMTDQhtw9pjT9AfViW">
+  <div class="wrap" data-page-node-id="UMdZ2hANG6BFy3rlFlvqKA">
+    <div class="sec-head reveal" data-page-node-id="y8ijGcw89E62xy4nOrQiBJ">
+      <div class="kicker" data-page-node-id="m0Ii8EDFx9vANoNIliTqGh">05 · 互动实验二</div>
+      <h2 data-page-node-id="2tiZCI9yNRcudeLIAXaY8H">议程设置：媒介决定了我们「想什么」</h2>
+      <p class="sec-desc" data-page-node-id="oNrcIeWKlx6CV6nFyhtGXG">麦库姆斯与肖发现：媒体报道越多的议题，公众越认为它重要。拖动滑块，提高「媒介议程设置强度」，看公众议程（橙）如何一步步向媒体议程（蓝）靠拢。</p>
+    </div>
+    <div class="agenda reveal" data-page-node-id="AoZG4ai7lirkD61fzVexzC">
+      <div class="card agenda-chart" data-page-node-id="BXLWxyfrQ3ZavkG9GQn1SD">
+        <div class="agenda-legend" data-page-node-id="nJRNzgE6kTbBLcRa8AmclP"><span data-page-node-id="vQ17jFzeI02BqeVTg3jKUM"><i style="background:#2c5d86" data-page-node-id="6DnCnbn75nWCYoeMouS7Cu"></i>媒体议程</span><span data-page-node-id="nPVus4cbYdwgW0alafQ2OC"><i style="background:#c8552f" data-page-node-id="Gq6r1ZCIBALH5c3JPDWrhC"></i>公众议程</span></div>
+        <div id="issList" data-page-node-id="qtbESpGYNzBYBH7gV9E1Nj"></div>
+      </div>
+      <div class="card agenda-side" data-page-node-id="3i37ASKuUVr1HnnJzAAfe9">
+        <h4 data-page-node-id="uiloZxezPdhq48mHKaS8sh">媒介的力量有多大？</h4>
+        <div class="slider-box" data-page-node-id="WNCFYIuQqPOjOfo4Eefqql">
+          <label data-page-node-id="wuBAEYD1Ipy5J2ubdW4dEV">议程设置强度 <span id="agVal" data-page-node-id="9mQqOjTP6nzs7oW2saHkbN">20%</span></label>
+          <input type="range" id="agSlider" min="0" max="100" value="20" data-page-node-id="lZ16FJQBT0sFlCfiG7hycV" />
+          <div style="font-size:11.5px;color:var(--ink-3);margin-top:8px" data-page-node-id="c9JkHEEgzShuH0zhlaYG9Z">← 弱：公众更依赖自身经验　｜　强：公众紧跟媒介 →</div>
+        </div>
+        <div class="btn-row" data-page-node-id="xtMpasWFtWaF8wXrQ91Ir6">
+          <button class="btn btn-primary" id="agPlay" data-page-node-id="S4fCYk8GZ5SdZQCE4ygRaU">▶ 自动演化</button>
+          <button class="btn btn-ghost" id="agReset" data-page-node-id="b689EclmRXs1Uh4uNW6Ccz">↺ 重置</button>
+        </div>
+        <div class="fit" data-page-node-id="nNa4XjGsPAe03Xd6ED3N1R"><b id="fitVal" data-page-node-id="YSOKbCo5iRk5i8VntoAAGw">—</b><span data-page-node-id="azsfmbjVJFuJ0rcVv3aTtC">媒体议程与公众议程的吻合度</span></div>
+        <div class="sim-msg" data-page-node-id="XRTfGua3v8CvcSt6Yf0EDk">吻合度越高，说明公众关注越贴近媒介报道的重点——这就是议程设置的效果。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- decode -->
+<section class="block" id="decode" data-page-node-id="ztCNwZFhMlOZdP9Vwb4hcB">
+  <div class="wrap" data-page-node-id="xH0FbLGaIErdwzs9GtlHm2">
+    <div class="sec-head reveal" data-page-node-id="jsyMoFYGmuzjMau3mJe01S">
+      <div class="kicker" data-page-node-id="1onnnj8kQN5DgmOCtk7LGZ">06 · 互动实验三</div>
+      <h2 data-page-node-id="eXpLSOF7wpKEwY1J5k215l">编码 / 解码：同一条消息，三种读法</h2>
+      <p class="sec-desc" data-page-node-id="BFXdNAqDT1P5ikJ2GxxGcG">斯图亚特·霍尔指出：媒介「编码」信息，但受众并非照单全收。同样的文本，可能被主导式接受、协商式改写，甚至被对抗式解读。三种读法，也解释了为什么「同一条新闻，有人点赞有人骂」。</p>
+    </div>
+    <div class="decode reveal" data-page-node-id="tzEwvUh8Ihpc8Xqtb7nhkT">
+      <div class="card dc d1" data-page-node-id="4OWL5wvPzmdqrANC1Esa8T">
+        <div class="num" data-page-node-id="kTBR5nWrt70TxbIDzeAT2a">读法 01 / DOMINANT</div>
+        <h4 data-page-node-id="KfpOD5nEMtjRiCRAO4Ew2v">主导—霸权式</h4>
+        <p data-page-node-id="UD8kndyOdXVAI0EnotkyEC">受众完全接受媒介编码时的主导意义，按传播者预期的框架去理解。</p>
+        <div class="ex" data-page-node-id="7PcobQGenFlXFIQV7r7yCI"><b data-page-node-id="EoolqwPPJlhpemFIkrdiJk">例：</b>看到「经济增长 5%」的新闻，直接理解为「形势一片大好」。</div>
+      </div>
+      <div class="card dc d2" data-page-node-id="0XeVdxtJTcljm7RqFAWtFK">
+        <div class="num" data-page-node-id="ZASp95EotWqhFlTNRerZ9g">读法 02 / NEGOTIATED</div>
+        <h4 data-page-node-id="0gekjYTYj8DjVW7oTVk5kP">协商式</h4>
+        <p data-page-node-id="rXG9gIUyrY3XIiGRTtWpBj">受众大体承认主导框架，但会结合自身处境保留例外与保留意见。</p>
+        <div class="ex" data-page-node-id="BkHOe6Ls4dL1RPyhaWScs7"><b data-page-node-id="CrFIEPHwEJNqrzIHrTAjBK">例：</b>承认「整体增长」，但补充「可我所在的行业没涨薪」。</div>
+      </div>
+      <div class="card dc d3" data-page-node-id="ai3YhLwjSfgmljtT0VPrbu">
+        <div class="num" data-page-node-id="6Gn0sYC3oj7zVSHToAUGdG">读法 03 / OPPOSITIONAL</div>
+        <h4 data-page-node-id="ubLySmD1QTurH2MLTL0DWC">对抗式</h4>
+        <p data-page-node-id="H2nHFSLNRaSNKnaz0NqwV8">受众识破主导框架，并站在对立立场给出完全不同的解读。</p>
+        <div class="ex" data-page-node-id="SjZlTNqY4Nu4KqFg4PUi5Q"><b data-page-node-id="DKRQa966Q7lxUPNjBMNxba">例：</b>认为「增长数据被包装，掩盖了分配不均的问题」。</div>
+      </div>
+    </div>
+    <div class="note reveal" data-page-node-id="fJjFOd2Pldlpqt8gf2gQgB">💡 <b data-page-node-id="eKAqCYAaV1t5zHqOasCXHe">为什么重要：</b>编码解码理论把「意义的生产」从媒介手中部分交还给了受众——传播不是灌输，而是一场围绕意义的协商。</div>
+  </div>
+</section>
+
+<!-- video -->
+<section class="block" id="video" data-page-node-id="oBNGDGZinhy1klgJBimDDi">
+  <div class="wrap" data-page-node-id="vTw0x0hJVMRC6NAeJWs2ca">
+    <div class="sec-head reveal" style="text-align:center;margin-left:auto;margin-right:auto" data-page-node-id="l1erH0vCmSpKGT1E7kNctk">
+      <div class="kicker" style="justify-content:center" data-page-node-id="VE85PVgl1cEsMzFuGiyEpL">07 · 动画微视频</div>
+      <h2 data-page-node-id="kekKCjUT2KsPF6MMmdMdHs">3 分钟，串起整场传播</h2>
+      <p class="sec-desc" data-page-node-id="YSDiLoTCu6NwB5iLUyJFVY">不想读那么多字？播放这段动画讲解，从「传播是什么」一路看到「五大理论」，可暂停、可跳转、可重播。</p>
+    </div>
+    <div class="card player reveal" data-page-node-id="zQbSGGiFcg9cMtT2PcXrH2">
+      <div class="screen" id="screen" data-page-node-id="YDUl28Unt73xAh8yIIyaSS">
+        <div class="chapters" id="chapters" data-page-node-id="wYJD8bQiKp9SrCoPa74huW"></div>
+        <div class="scene on" data-s="0" data-page-node-id="IBF3TrdCjAW2IeawsNIfvS">
+          <svg viewBox="0 0 800 420" data-page-node-id="oeTHzjQZlJCeEZkNEeasGs">
+            <circle cx="150" cy="210" r="54" fill="#e6eef5" stroke="#2c5d86" stroke-width="3" data-page-node-id="Na3PLkz34rpkGyCy0bPKkt"/><text x="150" y="205" font-size="17" text-anchor="middle" fill="#2c5d86" font-weight="700" data-page-node-id="sHIpaV4m6gpzMB7blY3lCo">信源</text><text x="150" y="226" font-size="11" text-anchor="middle" fill="#2c5d86" data-page-node-id="ZqcNYadiM5ucTmd2qfJA9v">Sender</text>
+            <circle cx="650" cy="210" r="54" fill="#e4f2ee" stroke="#1f7a6d" stroke-width="3" data-page-node-id="2hsJnR7ikzd4c2M15kGPQl"/><text x="650" y="205" font-size="17" text-anchor="middle" fill="#1f7a6d" font-weight="700" data-page-node-id="jgnOnn1xhwopYBjI2rSWcu">信宿</text><text x="650" y="226" font-size="11" text-anchor="middle" fill="#1f7a6d" data-page-node-id="NulUB4RfEblDYpfdnVZ7eR">Receiver</text>
+            <path d="M210 210 Q400 140 590 210" fill="none" stroke="#c8552f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#v1)" data-page-node-id="AMeqcQFMN8KYbNC4Wnew1w"/>
+            <circle cx="400" cy="168" r="8" fill="#c8552f" data-page-node-id="OdtsxswpP1aEekVCiZAbRp"><animate attributeName="cx" values="215;585;215" dur="4s" repeatCount="indefinite" data-page-node-id="eqz8tJigbENxPYv4ZVSQx9"/></circle>
+            <text x="400" y="90" font-size="22" text-anchor="middle" fill="#1f2733" font-family="serif" font-weight="700" data-page-node-id="2JGRaHFvrv8T8W7mlKB8WR">传播，是意义的传递与共享</text>
+            <defs data-page-node-id="QxvE9ECUC3H4WV4xAFQfC1"><marker id="v1" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" data-page-node-id="UphZRJkb9OGzbBc2moI57w"><path d="M0 0 L7 3 L0 6" fill="#c8552f" data-page-node-id="GkDN0rRC2PXjLEulIHXw7z"/></marker></defs>
+          </svg>
+        </div>
+        <div class="scene" data-s="1" data-page-node-id="Pd3BakcPRUAwCCHeLhFmqV">
+          <svg viewBox="0 0 800 420" data-page-node-id="4HU5z38Nzs4RUdgxIpaRyQ">
+            <text x="400" y="62" font-size="21" text-anchor="middle" fill="#1f2733" font-family="serif" font-weight="700" data-page-node-id="H5N29jdZopcLHPUVLrqv1Z">拉斯韦尔 5W：传播的五要素</text>
+            <g text-anchor="middle" font-size="15" fill="#fff" font-weight="700" data-page-node-id="uk3EkSxBYDXDdt5XbJmVFz">
+              <circle cx="90" cy="200" r="46" fill="#2c5d86" data-page-node-id="JaHB9Qd99Uk8AXHuc7FXlL"/><text x="90" y="206" data-page-node-id="vqZaR2YP6cqD8PdDmLxVxo">Who</text>
+              <circle cx="245" cy="200" r="46" fill="#3a6d97" data-page-node-id="OSmKNFpp211YGRG6ny16Of"/><text x="245" y="206" data-page-node-id="rIZVR1USSor76FIFuwQYOI">What</text>
+              <circle cx="400" cy="200" r="46" fill="#c8552f" data-page-node-id="KAP1rhvJaHDkdSZpsX0zqx"/><text x="400" y="206" data-page-node-id="6CUjPtb7Xjvt2jhXAxGcGY">Channel</text>
+              <circle cx="555" cy="200" r="46" fill="#b8892b" data-page-node-id="8XFgqNX5UBGyQVic83yEjg"/><text x="555" y="206" data-page-node-id="kdJSIvSBw20EYiTAegGPii">Whom</text>
+              <circle cx="710" cy="200" r="46" fill="#1f7a6d" data-page-node-id="FxRT9WICRaXvphnt1zawCN"/><text x="710" y="206" data-page-node-id="phrcMEem9orGlCyZmI02xC">Effect</text>
+            </g>
+            <g stroke="#cbd2da" stroke-width="2" data-page-node-id="ooHT2Zehp5trR7FP0KNP5K"><line x1="136" y1="200" x2="197" y2="200" data-page-node-id="WXJTfG18HEsiwYsSy7xJnA"/><line x1="291" y1="200" x2="352" y2="200" data-page-node-id="FuTHjdeXE6ch230z2RuM2I"/><line x1="446" y1="200" x2="507" y2="200" data-page-node-id="DAyI62MJ22y0dSoiAwI1H1"/><line x1="601" y1="200" x2="662" y2="200" data-page-node-id="hkCDO7U0YFodUfzdEEXGG1"/></g>
+            <text x="400" y="300" font-size="13" text-anchor="middle" fill="#7d8796" data-page-node-id="YgqSCPXDPe2LFIdr4MBMQL">谁　·　说什么　·　通过什么渠道　·　向谁　·　有什么效果</text>
+          </svg>
+        </div>
+        <div class="scene" data-s="2" data-page-node-id="aWi3JBeF2g5dmIsYmTb81E">
+          <svg viewBox="0 0 800 420" data-page-node-id="BDid1wxO66LQnkSUeFEUBA">
+            <text x="400" y="58" font-size="21" text-anchor="middle" fill="#1f2733" font-family="serif" font-weight="700" data-page-node-id="uSZN3EYmuZNZhRAj3Y8EiI">效果研究：三次视角转向</text>
+            <g text-anchor="middle" data-page-node-id="CiI7coKvggtwKphlA0NAcl">
+              <rect x="60" y="130" width="200" height="150" rx="16" fill="#e6eef5" stroke="#2c5d86" stroke-width="2" data-page-node-id="Md1tczOyeFobf8VUNxh7iG"/>
+              <text x="160" y="180" font-size="16" fill="#2c5d86" font-weight="700" data-page-node-id="iCJmOgA17ixVTZAqLRVfla">强效果</text><text x="160" y="210" font-size="12" fill="#4d5766" data-page-node-id="lgd33bwcu0NFTpHm4yyoeC">枪弹论</text><text x="160" y="232" font-size="12" fill="#4d5766" data-page-node-id="60b9pzyqwgg1XiLHmBeahz">媒介无所不能</text>
+              <rect x="300" y="130" width="200" height="150" rx="16" fill="#f8f0dc" stroke="#b8892b" stroke-width="2" data-page-node-id="zDhZZcxOkLlEnvo1c415zB"/>
+              <text x="400" y="180" font-size="16" fill="#b8892b" font-weight="700" data-page-node-id="DImgDIHAEWU0mEfIbBUFSB">有限效果</text><text x="400" y="210" font-size="12" fill="#4d5766" data-page-node-id="MJXMgrOo2bKD4zcyE60Bqt">两级传播</text><text x="400" y="232" font-size="12" fill="#4d5766" data-page-node-id="D0txTzmfTHsCuNnjWo7HMQ">意见领袖斡旋</text>
+              <rect x="540" y="130" width="200" height="150" rx="16" fill="#fbece2" stroke="#c8552f" stroke-width="2" data-page-node-id="ZQhGHyUMLxVLPEBrVn4RvA"/>
+              <text x="640" y="180" font-size="16" fill="#c8552f" font-weight="700" data-page-node-id="nbBCZUnThdXnbcmZCvnWFj">宏观强效果</text><text x="640" y="210" font-size="12" fill="#4d5766" data-page-node-id="btL29MXrWheWE9gl8TL2JN">议程设置</text><text x="640" y="232" font-size="12" fill="#4d5766" data-page-node-id="hFLs5DwX4dFDxBYFo3lfoc">沉默的螺旋</text>
+            </g>
+            <g stroke="#cbd2da" stroke-width="2" marker-end="url(#v2)" data-page-node-id="VAtxOUFiIPpYXKlwLCyduP"><line x1="262" y1="205" x2="298" y2="205" data-page-node-id="OfVTWiEwjWxXL2YqxPGAX8"/><line x1="502" y1="205" x2="538" y2="205" data-page-node-id="UMu8zVx6CJME4JujBtFkyW"/></g>
+            <text x="400" y="335" font-size="13" text-anchor="middle" fill="#7d8796" data-page-node-id="8DW5m3AI43nZv3AoDR3AoZ">从「改变态度」到「建构认知」</text>
+            <defs data-page-node-id="B80IpnsdxBH3zY9GD5D6Jp"><marker id="v2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" data-page-node-id="R3hxd3oPTfs8J27HZMPpNv"><path d="M0 0 L6 3 L0 6" fill="#cbd2da" data-page-node-id="2bmdlYRPi25TCb8HPTB8Z3"/></marker></defs>
+          </svg>
+        </div>
+        <div class="scene" data-s="3" data-page-node-id="EqWWz6Pm4PYIEXKSECinFZ">
+          <svg viewBox="0 0 800 420" data-page-node-id="vbBgnFRdAVHrCWhq56CUB8">
+            <text x="400" y="58" font-size="21" text-anchor="middle" fill="#1f2733" font-family="serif" font-weight="700" data-page-node-id="zKzuZfmyumDlIxRhU13Svj">两大效应：关注什么 · 敢说什么</text>
+            <rect x="50" y="110" width="330" height="200" rx="16" fill="#e6eef5" stroke="#2c5d86" stroke-width="2" data-page-node-id="EDkCxQe5r0O3a4RXh0Az7x"/>
+            <text x="215" y="150" font-size="17" text-anchor="middle" fill="#2c5d86" font-weight="700" data-page-node-id="W3TeTf9ArnxF0aLRlkByi4">议程设置</text>
+            <text x="215" y="190" font-size="13" text-anchor="middle" fill="#4d5766" data-page-node-id="BUBqpBXXHTrBELwUI88nCz">媒介决定我们「想什么」</text>
+            <rect x="80" y="215" width="40" height="60" fill="#2c5d86" rx="4" data-page-node-id="zovVb7VcgOVyXUJemQbecN"/><rect x="135" y="240" width="40" height="35" fill="#2c5d86" rx="4" opacity=".6" data-page-node-id="DZVJJF1rN4KysfskPKW0og"/><rect x="190" y="255" width="40" height="20" fill="#2c5d86" rx="4" opacity=".4" data-page-node-id="j8PGpv88lAeaUVflPZ7YHy"/>
+            <rect x="420" y="110" width="330" height="200" rx="16" fill="#fbece2" stroke="#c8552f" stroke-width="2" data-page-node-id="AJjSXEdMS1BDPrHCH5LnCM"/>
+            <text x="585" y="150" font-size="17" text-anchor="middle" fill="#c8552f" font-weight="700" data-page-node-id="Zf4JRGE85qyiurQF3gO319">沉默的螺旋</text>
+            <text x="585" y="190" font-size="13" text-anchor="middle" fill="#4d5766" data-page-node-id="EWuw5ANs66CxvwCuzmHrNs">害怕孤立，少数渐沉默</text>
+            <g fill="#c8552f" data-page-node-id="3tq01uCDiwQBrunF9CMNA8"><circle cx="510" cy="240" r="10" opacity=".9" data-page-node-id="v2rH7i7IyOP9ME0KFdni3g"/><circle cx="545" cy="255" r="10" opacity=".7" data-page-node-id="GdeOaewmxdLykcEdYITgOC"/><circle cx="580" cy="272" r="10" opacity=".5" data-page-node-id="Mg2O9T5jUjEMXlKG2Aeg4v"/></g>
+            <g fill="none" stroke="#b8bcc2" data-page-node-id="CF6ib58M3YQDLruLjNtDEO"><circle cx="615" cy="288" r="10" data-page-node-id="wa9R8fkE7kqO7fUvaBrl2z"/><circle cx="650" cy="300" r="10" data-page-node-id="1gPAN7dEmE0UpqkhAKqeez"/><circle cx="685" cy="308" r="10" data-page-node-id="fCDRD6tsYybkcyiKzEnHWL"/></g>
+            <path d="M505 235 Q600 330 690 310" fill="none" stroke="#c8552f" stroke-width="2" stroke-dasharray="5 4" data-page-node-id="c0wsJJowewemmqP0HTl1am"/>
+          </svg>
+        </div>
+        <div class="scene" data-s="4" data-page-node-id="BVL3mGsslQZTqCSHLqoFtJ">
+          <svg viewBox="0 0 800 420" data-page-node-id="ZeowMyOmMWFGGQhUjWjnYc">
+            <text x="400" y="70" font-size="24" text-anchor="middle" fill="#1f2733" font-family="serif" font-weight="700" data-page-node-id="xXQaRajuOs3rEh84aaHsR5">小结：传播的六个关键词</text>
+            <g text-anchor="middle" font-size="14" fill="#fff" font-weight="700" data-page-node-id="B3xhqLo7DVYIuAAYVXTT0P">
+              <rect x="70" y="140" width="180" height="56" rx="14" fill="#2c5d86" data-page-node-id="4uHXCfH85EmH6Ad0Ps9meB"/><text x="160" y="174" data-page-node-id="IREpWbOBTy5K4KWZFovMId">5W 模式</text>
+              <rect x="310" y="140" width="180" height="56" rx="14" fill="#1f7a6d" data-page-node-id="ujJwQa20XBsrmYliwbb6PP"/><text x="400" y="174" data-page-node-id="xRd3EzitGEQo31HJPBTiCz">反馈与循环</text>
+              <rect x="550" y="140" width="180" height="56" rx="14" fill="#b8892b" data-page-node-id="pDwMQZVKCy7gt2fTu6zmMl"/><text x="640" y="174" data-page-node-id="k8VESZynP4RRARFHA2bony">效果三阶段</text>
+              <rect x="70" y="230" width="180" height="56" rx="14" fill="#c8552f" data-page-node-id="ElT6CAdIcSrPpwtgc1hkqW"/><text x="160" y="264" data-page-node-id="mt46IL0batHNERMMyJK63g">议程设置</text>
+              <rect x="310" y="230" width="180" height="56" rx="14" fill="#c8552f" data-page-node-id="TjnGFAo7F7xMpBPhjRuXwV"/><text x="400" y="264" data-page-node-id="MG6uCMt8UBSzGrH1u399QC">沉默的螺旋</text>
+              <rect x="550" y="230" width="180" height="56" rx="14" fill="#1f7a6d" data-page-node-id="9TBf1QO76qATBvTxJpzN3X"/><text x="640" y="264" data-page-node-id="B1P9vg3k36bJXvklTvv4AI">编码 / 解码</text>
+            </g>
+            <text x="400" y="345" font-size="13" text-anchor="middle" fill="#7d8796" data-page-node-id="G2ypjZreKwzEncO8EUaWto">传播不是灌输，而是理解、协商与共享。</text>
+          </svg>
+        </div>
+        <div class="caption" id="caption" data-page-node-id="rH6ZZJpMuIxYKm5xLmYBgI">传播，是信息从信源出发，抵达信宿并被理解的过程。</div>
+        <div class="play-overlay" id="playOverlay" data-page-node-id="DT7qL37gkthov0I8yaIy8F">
+          <div style="text-align:center" data-page-node-id="92uVgHFgiLoV4YXcY5j0Yf"><button class="play-big" id="playBig" data-page-node-id="OneD7Y6LGpNil2qJSgRBWL">▶</button><p data-page-node-id="g4wpfp0uIJhj2CXFCeIG64">点击播放 · 5 个章节 · 约 30 秒</p></div>
+        </div>
+      </div>
+      <div class="controls" data-page-node-id="K8MzmYQcJtCY4UYFYxORQY">
+        <button class="ctrl-btn" id="playBtn" title="播放/暂停" data-page-node-id="XSX3bHe3IqyDUQ7JhXtQ0O">▶</button>
+        <button class="ctrl-btn" id="restartBtn" title="重新播放" data-page-node-id="JpjPC3o14lCUABiSDjbV5r">↺</button>
+        <div class="track" id="track" data-page-node-id="b7wdL9g35w5QR0tOsq85XT"><div class="fill" id="fill" data-page-node-id="tD0g2ZthPOw4Ei9AXRNS8f"></div><div class="knob" id="knob" data-page-node-id="LGANSSSPTd54ACF1deMEDx"></div></div>
+        <span class="time" id="timeDisp" data-page-node-id="modBmd1vHJoOfp2niDHHRR">0:00 / 0:30</span>
+      </div>
+    </div>
+    <div class="video-note" data-page-node-id="Mz8AVwm4Cd5DbOLaQod8PB">本页面视频为纯代码绘制的动画讲解（SVG + CSS + JS 驱动），无需外部视频文件，可离线播放。</div>
+  </div>
+</section>
+
+<!-- quiz -->
+<section class="block" id="quiz" data-page-node-id="15mHy1K4wNGQeQme09HO3u">
+  <div class="wrap" data-page-node-id="b3jJjZsyLQUDzzO3kQOG5q">
+    <div class="sec-head reveal" style="text-align:center;margin-left:auto;margin-right:auto" data-page-node-id="N7UVyFMAbMWOOG0ungrwsO">
+      <div class="kicker" style="justify-content:center" data-page-node-id="ODgdUfZtdRzukcu3qupLwm">08 · 随堂测验</div>
+      <h2 data-page-node-id="e7fOjqaUaXEf8au0HtEu37">真的懂了吗？5 道题见分晓</h2>
+      <p class="sec-desc" data-page-node-id="XY2FyQFrx1S21DKJBDviZ0">选完立即判定并给出解析，答错也没关系——这正是学习的一部分。</p>
+    </div>
+    <div class="quiz-wrap reveal" data-page-node-id="l5q5vIzd5KD1zsB06hFsUN">
+      <div class="card quiz" id="quizCard" data-page-node-id="4T1Fh4XoEDAzT8lfnRArdu">
+        <div class="quiz-top" data-page-node-id="3PI3SOKA9oQhPL0osAHeZs"><span id="qCount" data-page-node-id="jDlz0rBHcS6XpsAeimk4px">第 1 / 5 题</span><span id="qScore" data-page-node-id="RtGrq0QaJHZVMy1mxmWB2y">得分 0</span></div>
+        <div class="quiz-bar" data-page-node-id="c5elX8SodmAEE2C4iVi8l0"><div id="qBar" data-page-node-id="UE981BBCqnvCpuAYKAf92O"></div></div>
+        <div id="qBody" data-page-node-id="H5ZhI5qnq5a3kKlqfzbnFr">
+          <div class="q-title" id="qTitle" data-page-node-id="3xmebaQwgB582ZHKJ5bJPz"></div>
+          <div class="opts" id="qOpts" data-page-node-id="V8qWpdIeG8Gx26GaKjoPdm"></div>
+          <div class="explain" id="qExplain" data-page-node-id="h4fwvCz2RtbPKh2fgMJ3nH"></div>
+          <button class="btn btn-primary quiz-next" id="qNext" data-page-node-id="s5XM1siLChdKnxaZudFL9a">下一题 →</button>
+        </div>
+        <div class="result" id="qResult" data-page-node-id="QVFTQO7bFh9x1ITYli6l4L">
+          <div class="score" id="rScore" data-page-node-id="4UqaT31WuuupLoxB42gFs3">0/5</div>
+          <h3 id="rTitle" data-page-node-id="PtOeuaUh8PHDVS8E9mtAC8">测验完成！</h3>
+          <p id="rDesc" data-page-node-id="YUu4ksIOo7Ipy2gQjBQCvB"></p>
+          <button class="btn btn-primary" id="qAgain" data-page-node-id="2MrO4J3lfK8Y4grnefsjv9">↺ 再来一次</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- closing -->
+<section class="block closing" data-page-node-id="ApxQS22SN2eoGQBXOozCt4">
+  <div class="wrap" data-page-node-id="P41YZJU4s2DILSVlyiPWgH">
+    <div class="reveal" data-page-node-id="4fSwXOj5XIlVWNPhZBHeoU">
+      <div class="kicker" style="justify-content:center" data-page-node-id="URpE39ms66puUcR1nZvOw7">VIBE CODING 作业</div>
+      <h2 data-page-node-id="fpWKTGzNzvFPDuYpk8D7Es">一个页面，把传播学「玩」明白</h2>
+      <p data-page-node-id="tJFgGJL0NrAZk6YXeoG1Ke">本页以《第14讲 Vibe Coding 案例展示》中的交互式知识图解思路为参照，用自然语言描述需求、由 AI 生成代码完成。文字、图解、动画微视频与互动实验集于一体——这正是 Vibe Coding 的威力：把想法快速变成可体验的作品。</p>
+      <div class="feature-grid" data-page-node-id="VB8tMMpGXgQVygzK5unDHH">
+        <div class="card fcard" data-page-node-id="p5KcPnFyqlLCFjFzEWJsgB"><b data-page-node-id="3kNhmHRJD4OY52rCYd2tfk">📖 文字</b>六大理论精炼讲解，附关键人物、年代与要点。</div>
+        <div class="card fcard" data-page-node-id="Z3cWYNk131Cmiodb7o3Fvq"><b data-page-node-id="nc7Fa8MWFqVRY3xFBmurxd">🖼 图片</b>全部 SVG 矢量图解，随页面缩放始终清晰。</div>
+        <div class="card fcard" data-page-node-id="GE9YQ6HrJp7qP8VGN83FYL"><b data-page-node-id="OWJYXCJdZSiEmqXOhWvSGK">🎬 视频</b>代码绘制的 5 章节动画讲解，可播放/跳转/重播。</div>
+        <div class="card fcard" data-page-node-id="D79W5bJHDEhmbLgTrCIDhm"><b data-page-node-id="4r6sHT5Xfs0WrDVvFQXwWt">🎯 交互</b>螺旋模拟、议程滑块、随堂测验，边玩边学。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer data-page-node-id="YywdPzWhq8vIipHJj1LHRz"><div class="wrap" data-page-node-id="ulKeGBj0CBDJ6bbmLkdD8y">传播学互动实验室 · Vibe Coding 交互知识讲解 · 单文件 HTML，离线可用</div></footer>
+
+<script>
+/* ============ progress + nav + reveal ============ */
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+const navA=[...document.querySelectorAll('#navLinks a')];
+const secs=['w5','evo','theory','spiral','agenda','decode','video','quiz'].map(id=>document.getElementById(id));
+const io=new IntersectionObserver(()=>{
+  let idx=-1;
+  secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=160)idx=i;});
+  navA.forEach(a=>a.classList.remove('active'));
+  if(idx>=0&&navA[idx])navA[idx].classList.add('active');
+},{threshold:0});
+secs.forEach(s=>io.observe(s));
+
+const rev=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');rev.unobserve(e.target);}});
+},{threshold:.08,rootMargin:'0px 0px 60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>rev.observe(el));
+// 兜底：无论锚点跳转或视口异常，1.2 秒后强制显示所有内容，避免留白
+setTimeout(()=>document.querySelectorAll('.reveal:not(.vis)').forEach(el=>el.classList.add('vis')),1200);
+
+/* ============ 5W ============ */
+const W5=[
+  {w:'Who',cn:'谁',c:'#2c5d86',field:'控制分析',desc:'传播者是谁？谁在控制信息？研究传播主体、媒介组织与把关机制。',q:'谁掌握了发言权？消息由谁筛选与发出？'},
+  {w:'Says What',cn:'说什么',c:'#3a6d97',field:'内容分析',desc:'传播了什么内容？研究信息的主题、框架、话语与符号。',q:'消息传递了什么？用了怎样的表述与框架？'},
+  {w:'In Which Channel',cn:'通过什么渠道',c:'#c8552f',field:'媒介分析',desc:'经由什么媒介与渠道？研究不同媒介的特性、可达性与偏向。',q:'信息走的是哪条路？人际、纸媒还是算法平台？'},
+  {w:'To Whom',cn:'向谁',c:'#b8892b',field:'受众分析',desc:'传给谁？研究受众的构成、需求、接触习惯与分化。',q:'谁在接收？他们带着什么需求与既有立场？'},
+  {w:'With What Effect',cn:'有什么效果',c:'#1f7a6d',field:'效果分析',desc:'产生了什么影响？研究态度、认知与行为的改变——效果研究的核心。',q:'传播之后，人们的认知、态度或行为变了吗？'}
+];
+const w5track=document.getElementById('w5track'),w5detail=document.getElementById('w5detail');
+W5.forEach((o,i)=>{
+  const el=document.createElement('div');
+  el.className='w-item'+(i===0?' on':'');
+  el.innerHTML=`<span class="w-badge" style="background:${o.c}">${o.w[0]}</span><div><h4>${o.w}　${o.cn}</h4><p>${o.field}</p></div>`;
+  el.onclick=()=>{document.querySelectorAll('.w-item').forEach(x=>x.classList.remove('on'));el.classList.add('on');renderW(o);};
+  w5track.appendChild(el);
+});
+function renderW(o){
+  w5detail.innerHTML=`<div class="wd-top"><span class="w-badge" style="background:${o.c}">${o.w[0]}</span><h3>${o.w}</h3></div>
+    <span class="field">${o.field}</span>
+    <p>${o.desc}</p>
+    <div class="q"><b>核心追问：</b>${o.q}</div>`;
+}
+renderW(W5[0]);
+
+/* ============ theory tabs ============ */
+document.querySelectorAll('#theoryTabs .tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('#theoryTabs .tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.theory-panel').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById('tp'+t.dataset.t).classList.add('on');
+  };
+});
+
+/* ============ spiral simulation ============ */
+const crowd=document.getElementById('crowd');
+const TOTAL=36, MINOR=12; // 36 people, 12 minority
+let persons=[],spiralTimer=null,round=0,anon=false;
+function buildCrowd(){
+  crowd.innerHTML='';persons=[];
+  // shuffle which indexes are minority
+  const idxs=[...Array(TOTAL).keys()].sort(()=>Math.random()-.5);
+  const minoritySet=new Set(idxs.slice(0,MINOR));
+  for(let i=0;i<TOTAL;i++){
+    const isMin=minoritySet.has(i);
+    const d=document.createElement('div');
+    d.className='person '+(isMin?'minority':'majority');
+    d.textContent=isMin?'◆':'●';
+    crowd.appendChild(d);
+    persons.push({el:d,min:isMin,silent:false});
+  }
+  round=0;document.getElementById('roundN').textContent='0';updateStats();
+}
+function updateStats(){
+  const silent=persons.filter(p=>p.silent).length;
+  document.getElementById('speakN').textContent=TOTAL-silent;
+  document.getElementById('hushN').textContent=silent;
+  document.getElementById('roundN').textContent=round;
+}
+const MSGS=[
+  '初始状态：多数意见（蓝）与少数意见（橙）都敢于表达。',
+  '第 1 轮：少数意见感到 pressure，开始有人选择沉默……',
+  '第 2 轮：沉默让多数意见显得更强大，更多人退缩。',
+  '第 3 轮：螺旋加速下沉——「意见气候」压倒了个体。',
+  '模拟结束：少数声音几乎消失。这就是「沉默的螺旋」。'
+];
+document.getElementById('spiralStart').onclick=()=>{
+  if(spiralTimer){clearInterval(spiralTimer);spiralTimer=null;}
+  buildCrowd();round=0;
+  const minPersons=persons.filter(p=>p.min);
+  // hidden speed: anonymous => fewer go silent per round
+  const perRound=anon?1:3;
+  let step=0;
+  document.getElementById('simMsg').textContent=MSGS[0];
+  spiralTimer=setInterval(()=>{
+    step++;round=step;
+    // silence 'perRound' minority people, in random order
+    const still=minPersons.filter(p=>!p.silent).sort(()=>Math.random()-.5);
+    for(let k=0;k<perRound&&k<still.length;k++){still[k].silent=true;still[k].el.className='person silent';still[k].el.textContent='○';}
+    document.getElementById('simMsg').textContent=MSGS[Math.min(step,4)];
+    updateStats();
+    if(step>=4||minPersons.every(p=>p.silent)){
+      clearInterval(spiralTimer);spiralTimer=null;
+      if(anon&&!!minPersons.some(p=>!p.silent)){
+        document.getElementById('simMsg').textContent='匿名环境下，仍有 '+minPersons.filter(p=>!p.silent).length+' 位少数意见者敢于开口——孤立恐惧降低，螺旋被削弱。';
+      }
+    }
+  },900);
+};
+document.getElementById('spiralReset').onclick=()=>{
+  if(spiralTimer){clearInterval(spiralTimer);spiralTimer=null;}
+  buildCrowd();
+  document.getElementById('simMsg').textContent='已重置。调整「匿名环境」后再模拟一次，对比结果。';
+};
+const anonSwitch=document.getElementById('anonSwitch');
+anonSwitch.onclick=()=>{anon=!anon;anonSwitch.classList.toggle('on',anon);};
+buildCrowd();
+
+/* ============ agenda simulation ============ */
+const issues=[
+  {name:'经济',media:40,base:50},
+  {name:'环境',media:88,base:20},
+  {name:'教育',media:32,base:44},
+  {name:'医疗',media:36,base:40},
+  {name:'娱乐',media:52,base:28}
+];
+const issList=document.getElementById('issList');
+issues.forEach((it,i)=>{
+  const row=document.createElement('div');row.className='iss-row';
+  row.innerHTML=`<div class="lab"><b>${it.name}</b><span>媒体 ${it.media}　/　公众 <span id="pv${i}">${it.base}</span></span></div>
+    <div class="bars"><div class="bar media"><div style="width:${it.media}%;transition:none"></div></div><div class="bar public"><div id="pb${i}" style="width:${it.base}%"></div></div></div>`;
+  issList.appendChild(row);
+});
+const agSlider=document.getElementById('agSlider'),agVal=document.getElementById('agVal'),fitVal=document.getElementById('fitVal');
+let agPlayTimer=null;
+function renderAgenda(strength){
+  const s=strength/100;
+  let diff=0;
+  issues.forEach((it,i)=>{
+    const val=Math.round(it.base+(it.media-it.base)*s);
+    document.getElementById('pb'+i).style.width=val+'%';
+    document.getElementById('pv'+i).textContent=val;
+    diff+=Math.abs(val-it.media);
+  });
+  const fit=Math.max(0,Math.round(100-diff/5/1.2));
+  fitVal.textContent=fit+'%';
+  agVal.textContent=strength+'%';
+  return fit;
+}
+renderAgenda(20);
+agSlider.oninput=()=>{stopAgPlay();renderAgenda(+agSlider.value);};
+function stopAgPlay(){if(agPlayTimer){clearInterval(agPlayTimer);agPlayTimer=null;document.getElementById('agPlay').textContent='▶ 自动演化';}}
+document.getElementById('agPlay').onclick=()=>{
+  if(agPlayTimer){stopAgPlay();return;}
+  document.getElementById('agPlay').textContent='⏸ 暂停';
+  const run=()=>{
+    let v=+agSlider.value;
+    agPlayTimer=setInterval(()=>{
+      v+=2;if(v>=100)v=100;
+      agSlider.value=v;renderAgenda(v);
+      if(v>=100)stopAgPlay();
+    },60);
+  };
+  if(+agSlider.value>=100){agSlider.value=0;renderAgenda(0);}
+  run();
+};
+document.getElementById('agReset').onclick=()=>{stopAgPlay();agSlider.value=20;renderAgenda(20);};
+
+/* ============ video explainer ============ */
+const VDUR=30; // seconds
+const chNames=['传播是什么','5W 模式','效果演进','两大效应','小结'];
+const caps=[
+  '传播，是信息从信源出发，抵达信宿并被理解的过程。',
+  '拉斯韦尔 5W：谁、说什么、通过什么渠道、向谁、有什么效果。',
+  '效果研究从「枪弹论」到「有限效果」，再到宏观层面的强效果。',
+  '议程设置决定我们关注什么；沉默的螺旋影响我们敢说什么。',
+  '传播不是灌输，而是理解、协商与共享——你学会了吗？'
+];
+const chaptersEl=document.getElementById('chapters');
+chNames.forEach((n,i)=>{const s=document.createElement('span');s.className='chapter'+(i===0?' on':'');s.textContent=(i+1)+' '+n;chaptersEl.appendChild(s);});
+const scenes=[...document.querySelectorAll('.scene')];
+const chaps=[...document.querySelectorAll('.chapter')];
+const capEl=document.getElementById('caption');
+const playOverlay=document.getElementById('playOverlay');
+const playBtn=document.getElementById('playBtn');
+const fill=document.getElementById('fill'),knob=document.getElementById('knob'),timeDisp=document.getElementById('timeDisp');
+let vt=0,vplaying=false,vraf=null,vlast=0;
+function fmt(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0');}
+function renderVideo(){
+  const pct=vt/VDUR*100;
+  fill.style.width=pct+'%';knob.style.left=pct+'%';
+  timeDisp.textContent=fmt(vt)+' / '+fmt(VDUR);
+  const idx=Math.min(4,Math.floor(vt/(VDUR/5)));
+  scenes.forEach((s,i)=>s.classList.toggle('on',i===idx));
+  chaps.forEach((s,i)=>s.classList.toggle('on',i===idx));
+  capEl.textContent=caps[idx];
+}
+function loop(ts){
+  if(!vplaying)return;
+  if(!vlast)vlast=ts;
+  const dt=(ts-vlast)/1000;vlast=ts;
+  vt+=dt;if(vt>=VDUR){vt=VDUR;pauseV();renderVideo();return;}
+  renderVideo();
+  vraf=requestAnimationFrame(loop);
+}
+function playV(){
+  if(vt>=VDUR)vt=0;
+  vplaying=true;vlast=0;playOverlay.classList.add('hide');playBtn.textContent='⏸';
+  vraf=requestAnimationFrame(loop);
+}
+function pauseV(){vplaying=false;playBtn.textContent='▶';cancelAnimationFrame(vraf);}
+playBtn.onclick=()=>vplaying?pauseV():playV();
+document.getElementById('playBig').onclick=playV;
+document.getElementById('restartBtn').onclick=()=>{pauseV();vt=0;renderVideo();playV();};
+document.getElementById('track').onclick=(e)=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  vt=Math.max(0,Math.min(VDUR,(e.clientX-r.left)/r.width*VDUR));renderVideo();
+};
+renderVideo();
+
+/* ============ quiz ============ */
+const QS=[
+  {q:'拉斯韦尔「5W」模式中，「With what effect（有什么效果）」对应传播学的哪个研究领域？',o:['控制分析','内容分析','效果分析','受众分析'],a:2,e:'5W 分别对应：控制分析、内容分析、媒介分析、受众分析、效果分析。「有什么效果」正是效果研究的核心。'},
+  {q:'「媒介不能告诉我们怎么想，却能告诉我们想什么」描述的是哪个理论？',o:['沉默的螺旋','议程设置','使用与满足','枪弹论'],a:1,e:'这是伯纳德·科恩对「议程设置」的经典表述：媒介通过突出某些议题，影响公众认为什么重要。'},
+  {q:'诺依曼「沉默的螺旋」中，促使少数意见者选择沉默的核心心理是？',o:['从众心理','害怕孤立','认知失调','猎奇心理'],a:1,e:'诺依曼认为「害怕孤立」是关键驱动力：人感知到自己的观点属于少数时会沉默，从而让螺旋不断下沉。'},
+  {q:'奥斯古德–施拉姆循环模式相对直线模式，最重要的贡献是强调了什么？',o:['噪音的存在','反馈与传播双方都是主体','媒介渠道的作用','短期效果'],a:1,e:'循环模式把传播看成双向互动：双方轮流编码、解码、解释，并引入了反馈机制。'},
+  {q:'霍尔编码/解码理论中，受众完全接受媒介主导意义、按预期框架理解，属于哪种解读？',o:['对抗式','协商式','主导—霸权式','创造性解读'],a:2,e:'霍尔的三种读法：主导—霸权式（完全接受）、协商式（有条件接受）、对抗式（对立解读）。'}
+];
+let qi=0,score=0,answered=false;
+const qTitle=document.getElementById('qTitle'),qOpts=document.getElementById('qOpts'),qExplain=document.getElementById('qExplain');
+const qNext=document.getElementById('qNext'),qCount=document.getElementById('qCount'),qScore=document.getElementById('qScore'),qBar=document.getElementById('qBar');
+function renderQ(){
+  answered=false;qExplain.classList.remove('show');qNext.classList.remove('show');
+  const cur=QS[qi];
+  qCount.textContent=`第 ${qi+1} / ${QS.length} 题`;
+  qScore.textContent=`得分 ${score}`;
+  qBar.style.width=((qi)/QS.length*100)+'%';
+  qTitle.textContent=cur.q;
+  qOpts.innerHTML='';
+  cur.o.forEach((op,i)=>{
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML=`<span class="key">${'ABCD'[i]}</span><span>${op}</span>`;
+    b.onclick=()=>{
+      if(answered)return;answered=true;
+      const ok=i===cur.a;
+      if(ok){b.classList.add('correct');score++;}else{b.classList.add('wrong');}
+      [...qOpts.children][cur.a].classList.add('correct');
+      [...qOpts.children].forEach(x=>x.classList.add('disabled'));
+      qExplain.innerHTML=(ok?'✅ 回答正确！　':'❌ 正确答案是 '+String.fromCharCode(65+cur.a)+'。　')+cur.e;
+      qExplain.classList.add('show');
+      qScore.textContent=`得分 ${score}`;
+      qBar.style.width=((qi+1)/QS.length*100)+'%';
+      qNext.textContent=qi===QS.length-1?'查看结果 →':'下一题 →';
+      qNext.classList.add('show');
+    };
+    qOpts.appendChild(b);
+  });
+}
+qNext.onclick=()=>{
+  if(qi<QS.length-1){qi++;renderQ();}
+  else{
+    document.getElementById('qBody').style.display='none';
+    document.getElementById('quizCard').querySelector('.quiz-top').style.display='none';
+    document.getElementById('quizCard').querySelector('.quiz-bar').style.display='none';
+    const r=document.getElementById('qResult');r.classList.add('show');
+    document.getElementById('rScore').textContent=score+'/'+QS.length;
+    document.getElementById('rTitle').textContent=score>=4?'太棒了，传播学小达人！':score>=3?'不错，已经掌握大半！':'再回顾一下讲解吧！';
+    document.getElementById('rDesc').textContent=score>=4?'你对核心理论理解得很扎实。':score>=3?'基本概念清楚，个别细节再巩固一下。':'别灰心，回到上面的章节再点一点、玩一玩。';
+  }
+};
+document.getElementById('qAgain').onclick=()=>{
+  qi=0;score=0;
+  document.getElementById('qBody').style.display='block';
+  document.getElementById('quizCard').querySelector('.quiz-top').style.display='flex';
+  document.getElementById('quizCard').querySelector('.quiz-bar').style.display='block';
+  document.getElementById('qResult').classList.remove('show');
+  renderQ();
+};
+renderQ();
+</script>
+</body>
+</html>

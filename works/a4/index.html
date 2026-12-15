@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="PluqvtLCBzBTTj9Zwi3FMB">
+<head data-page-node-id="MFX65JjQbzjPf1MK3w9hWV">
+<meta charset="UTF-8" data-page-node-id="mcbEu9Wa3gTTWyDGbympUG">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="UqbEeeja0Hfmhx8Mi0qeI9">
+<title>媒体如何建构真相 · 新闻传播视角下的悬疑叙事拆解</title>
+<style>
+  :root{
+    --ink:#141414; --red:#C1272D; --gold:#C9A227; --paper:#F4EFE6;
+    --white:#FFFFFF; --gray:#8a8578;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0a;
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;}
+  /* 舞台：1280×720，等比缩放居中 */
+  #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+    transform-origin:center center;transform:translate(-50%,-50%);}
+  .slide{position:absolute;inset:0;width:1280px;height:720px;overflow:hidden;
+    opacity:0;pointer-events:none;transition:opacity .35s ease;
+    display:flex;flex-direction:column;}
+  .slide.active{opacity:1;pointer-events:auto;}
+  /* 通用条目栏 */
+  .topbar{position:absolute;top:0;left:0;right:0;height:8px;background:var(--ink);}
+  .topbar i{display:block;width:190px;height:8px;background:var(--red);}
+  .pad{padding:38px 66px 0 66px;}
+  .head{height:88px;display:flex;flex-direction:column;justify-content:center;}
+  .head h2{font-size:38px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:14px;}
+  .head h2::before{content:"";width:5px;height:30px;background:var(--red);display:inline-block;}
+  .head p{font-size:15px;color:var(--ink);opacity:.58;margin:6px 0 0 19px;}
+  .body{flex:1;}
+  .foot{height:34px;display:flex;justify-content:space-between;align-items:flex-end;
+    font-size:13px;color:var(--ink);opacity:.6;}
+  .foot .pg{font-weight:700;opacity:1;}
+  /* 深色页 */
+  .dark{background:var(--ink);color:var(--paper);}
+  .dark .foot{color:var(--paper);}
+  .eyebrow{font-size:15px;color:var(--gold);letter-spacing:3px;font-weight:700;}
+  .rule{width:64px;height:3px;background:var(--red);}
+  /* 控件 */
+  #ctrls{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;gap:16px;z-index:50;
+    background:rgba(10,10,10,.82);padding:9px 18px;border-radius:30px;
+    border:1px solid rgba(201,162,39,.35);}
+  #ctrls button{background:none;border:none;color:var(--gold);font-size:20px;
+    cursor:pointer;line-height:1;padding:0 6px;}
+  #ctrls button:hover{color:var(--red);}
+  #counter{color:var(--paper);font-size:13px;letter-spacing:1px;min-width:64px;text-align:center;}
+  #bar{position:fixed;top:0;left:0;height:4px;background:var(--red);z-index:60;
+    transition:width .3s ease;box-shadow:0 0 8px rgba(193,39,45,.6);}
+  #hint{position:fixed;right:16px;bottom:16px;color:rgba(244,239,230,.35);
+    font-size:12px;z-index:40;}
+  /* 封面 */
+  .cover{background:var(--ink);}
+  .cover .band{position:absolute;top:0;left:0;width:16px;height:100%;background:var(--red);}
+  .cover .glow{position:absolute;right:-120px;top:-120px;width:620px;height:620px;
+    border-radius:50%;border:1px solid rgba(201,162,39,.14);}
+  .cover .glow2{position:absolute;right:20px;top:120px;width:360px;height:360px;
+    border-radius:50%;border:1px solid rgba(201,162,39,.1);}
+  .cover .locke{position:absolute;right:120px;top:210px;width:200px;height:300px;
+    background:linear-gradient(180deg,rgba(193,39,45,.16),rgba(193,39,45,.02));
+    border:1px solid rgba(201,162,39,.3);border-radius:100px 100px 6px 6px;}
+  .cover main{position:relative;z-index:2;margin:auto 0 auto 0;padding:0 84px;}
+  .cover h1{font-size:76px;font-weight:800;color:var(--paper);line-height:1.14;letter-spacing:2px;}
+  .cover h1 em{font-style:normal;color:var(--red);}
+  .cover .sub{font-size:27px;color:var(--gold);margin-top:22px;letter-spacing:1px;}
+  .cover .desc{font-size:19px;color:var(--paper);opacity:.82;margin-top:26px;line-height:1.75;max-width:640px;}
+  .cover .meta{position:absolute;bottom:34px;left:84px;font-size:14px;color:var(--paper);opacity:.6;}
+  .cover .num{position:absolute;bottom:34px;right:84px;font-size:14px;color:var(--gold);letter-spacing:2px;}
+  /* 目录 */
+  .toc .grid{display:flex;flex-direction:column;gap:12px;margin-top:6px;}
+  .toc .item{flex:1;display:flex;align-items:center;background:var(--white);
+    border:1px solid var(--ink);overflow:hidden;}
+  .toc .item .n{width:92px;height:100%;display:flex;align-items:center;justify-content:center;
+    font-size:36px;font-weight:800;color:var(--paper);}
+  .toc .item:nth-child(odd) .n{background:var(--ink);}
+  .toc .item:nth-child(even) .n{background:var(--red);}
+  .toc .item .t{width:250px;padding-left:22px;font-size:25px;font-weight:700;color:var(--ink);}
+  .toc .item .d{flex:1;font-size:16.5px;color:var(--ink);opacity:.8;line-height:1.5;padding-right:20px;}
+  /* 通用两栏 */
+  .row{display:flex;gap:20px;height:100%;}
+  .col-red{background:var(--red);padding:26px;color:var(--white);display:flex;flex-direction:column;justify-content:center;}
+  .col-ink{background:var(--ink);padding:26px;color:var(--paper);display:flex;flex-direction:column;justify-content:center;}
+  .col-white{background:var(--white);border:1px solid var(--ink);padding:24px;}
+  .kicker{font-size:14px;letter-spacing:2px;font-weight:700;margin-bottom:10px;}
+  .big-num{font-size:130px;font-weight:800;line-height:1;}
+  .stmt{font-size:18px;line-height:1.7;}
+  .tagline{font-size:22px;font-weight:700;line-height:1.5;}
+  /* 卡片列表 */
+  .clist{display:flex;flex-direction:column;gap:9px;}
+  .citem{flex:1;display:flex;align-items:center;padding:0 20px;gap:16px;overflow:hidden;}
+  .citem .n{font-size:22px;font-weight:800;width:40px;}
+  .citem .t{font-size:20px;font-weight:700;width:210px;}
+  .citem .s{flex:1;font-size:16px;text-align:right;}
+  /* 五条传播概念 */
+  .concept{display:flex;flex-direction:column;gap:11px;}
+  .concept .c{flex:1;display:flex;align-items:center;padding:0 22px;gap:20px;}
+  .concept .c .k{width:190px;font-size:21px;font-weight:800;}
+  .concept .c .v{flex:1;font-size:16.5px;line-height:1.5;}
+  /* 四道工序 */
+  .flow{display:flex;gap:14px;height:100%;}
+  .flow .step{flex:1;display:flex;flex-direction:column;padding:22px 18px;}
+  .flow .step .sn{font-size:42px;font-weight:800;line-height:1;}
+  .flow .step .st{font-size:21px;font-weight:800;margin:14px 0 10px;}
+  .flow .step .sd{font-size:15.5px;line-height:1.6;flex:1;}
+  /* 结尾 */
+  .endmain{padding:56px 84px 0;}
+  .end h1{font-size:60px;font-weight:800;color:var(--paper);letter-spacing:2px;}
+  .end .q{position:absolute;right:90px;top:70px;font-size:150px;font-weight:800;color:var(--red);opacity:.9;line-height:1;}
+  .end .cards{display:flex;gap:16px;margin-top:36px;height:330px;}
+  .end .card{flex:1;border:1px solid rgba(244,239,230,.22);border-top:4px solid var(--red);
+    padding:24px 20px;display:flex;flex-direction:column;}
+  .end .card:nth-child(2){border-top-color:var(--gold);}
+  .end .card .cn{font-size:34px;font-weight:800;color:var(--red);line-height:1;}
+  .end .card:nth-child(2) .cn{color:var(--gold);}
+  .end .card .ct{font-size:22px;font-weight:800;color:var(--paper);margin:16px 0 12px;}
+  .end .card .cd{font-size:16px;color:var(--paper);opacity:.85;line-height:1.7;}
+  .end .cta{margin-top:24px;background:var(--red);padding:20px 26px;color:var(--white);
+    display:flex;justify-content:space-between;align-items:center;}
+  .end .cta .l{font-size:21px;font-weight:800;}
+  .end .cta .r{font-size:14px;opacity:.9;}
+  @media (max-width:900px){ #hint{display:none;} }
+</style>
+</head>
+<body data-page-node-id="5DBwgDo8Ualrwyb4atiqzL">
+<div id="stage" data-page-node-id="p14DQcQ8diDrhJ2CACZANo">
+
+  <!-- P1 封面 -->
+  <section class="slide cover active" data-page-node-id="v5HrkrlGNt1hu4DNXbQljx">
+    <div class="band" data-page-node-id="jar9b65yjQmgaYG9Dhc61r"></div><div class="glow" data-page-node-id="AnpaKVol69vumUxmCFpvK3"></div><div class="glow2" data-page-node-id="iudXeJvTeNph4IAGn2J6E2"></div><div class="locke" data-page-node-id="rOzXU09hhXUSy6ME7Q4di7"></div>
+    <main data-page-node-id="wCLqTdyVgXHm9CG8c3QVgy">
+      <div class="eyebrow" data-page-node-id="6dqnHlJE07iYxkM4hjGpcE">新闻传播视角 · 悬疑叙事拆解 · 第4次作业</div>
+      <h1 data-page-node-id="z8PlbXO1bmelBh6LdJalyo">媒体如何<em data-page-node-id="LgTzBBoXU9SAJEIWOVIXSW">建构真相</em></h1>
+      <div class="rule" style="margin:24px 0 20px;" data-page-node-id="oW8LycZk1m38NEHvbZsnbZ"></div>
+      <div class="sub" data-page-node-id="vW1kABGvOrefMJO7WQznHY">从「东方快车」到「喜鹊谋杀案」的叙事解剖</div>
+      <div class="desc" data-page-node-id="jMZmUamjtpOHrPQH9EehzA">真相不是躺在现场等待被发现的客观事实，而是经由「谁在叙述、选择哪些线索、如何编排顺序」一步步被建构出来的——这正是新闻传播的底层逻辑。</div>
+    </main>
+    <div class="meta" data-page-node-id="wj4uvxKrB07boTKS7VMYKq">网络新媒体专业 · 课程作业 · 第13周</div>
+    <div class="num" data-page-node-id="t5mtP6Z41fpJ8BnohoMPBC">01 / 09</div>
+  </section>
+
+  <!-- P2 目录 -->
+  <section class="slide toc" style="background:var(--paper);" data-page-node-id="apON8tESvpIyQQ0UaSdNsv">
+    <div class="topbar" data-page-node-id="gqBTlxifHxxRgZ5CGuOQQn"><i data-page-node-id="L7ZGXcWzPmUZKMA4q69Bk2"></i></div>
+    <div class="pad" data-page-node-id="XrA84xwpxeIBexmWsfj2bd">
+      <div class="head" data-page-node-id="2GFEdrFpprZwdk5z45x65z"><h2 data-page-node-id="BkYacFWz113zVDk5ccWxgl">今天讲这四件事</h2><p data-page-node-id="yzdka1v5FIDD8TtWPKOmId">从传播学问题出发，借两起经典案件完成一次「真相建构」的现场演示</p></div>
+      <div class="body grid" data-page-node-id="hAUgAVdkjzuIFfPa29U9k0">
+        <div class="item" data-page-node-id="SdiHfMEZpS1HCslmKma6XS"><div class="n" data-page-node-id="2cEGBOGAIaV59eNcHvWsmr">01</div><div class="t" data-page-node-id="RZUUtwV2P3tgtEnvWairWz">问题引入</div><div class="d" data-page-node-id="rGF16SY1Ab9VximdNy1U2f">真相是被发现的，还是被媒体「做」出来的？——把悬疑案当成一则新闻来读。</div></div>
+        <div class="item" data-page-node-id="sqRdvaJoyn7nnHcmYowUWE"><div class="n" data-page-node-id="cfyuY9hGQfXspoi6cFpewG">02</div><div class="t" data-page-node-id="mIESUyQww7bAJYh9qsaEon">理论框架</div><div class="d" data-page-node-id="DzOtY8KcmKYOF6Pfr8f9AD">议程设置、框架、把关人、拟态环境、使用与满足：五个概念五把解剖刀。</div></div>
+        <div class="item" data-page-node-id="VvKsWmab8tvj2UVxHdAJ91"><div class="n" data-page-node-id="4XUx2eVkBXeNo90LUZIUW3">03</div><div class="t" data-page-node-id="tFbTR4oPTgcciE5mUOweKs">双案拆解</div><div class="d" data-page-node-id="vTqFaQkHL2dz9toF4yT56j">东方快车的「两套结论」与喜鹊的「书中书」，看真相如何被叙述与改写。</div></div>
+        <div class="item" data-page-node-id="wOYQefudjoqsy8jCDxrzmv"><div class="n" data-page-node-id="ZmhKi5GrpIxfespSzYwOPf">04</div><div class="t" data-page-node-id="u6ztHhZLLSpBd5IQRjlGFt">工具复盘</div><div class="d" data-page-node-id="eYDo4WAqP6ItuV96qrihPO">PPTX / HTML / PDF 三条生成路径对比，找到最适合自己的制作流程。</div></div>
+      </div>
+      <div class="foot" data-page-node-id="rIxeHLy1enqHs26focSQrl"><span data-page-node-id="A30HlpZeNjbUphsBYNtALv">媒体如何建构真相 · 目录</span><span class="pg" data-page-node-id="EZrODMZzFcOauVStKmZS0V">02 / 09</span></div>
+    </div>
+  </section>
+
+  <!-- P3 问题引入 -->
+  <section class="slide" style="background:var(--paper);" data-page-node-id="owGkFkxchlZAzSxPfCAMZ0">
+    <div class="topbar" data-page-node-id="g3GQ3k81aPa2yE0f4EJGrV"><i data-page-node-id="u4Ldv0TPDD7JRz06ZHtKsx"></i></div>
+    <div class="pad" data-page-node-id="QQlA23uysn7mHOMWyMdfXb">
+      <div class="head" data-page-node-id="ZQFqviPXaUYb5hv2u1z6Sz"><h2 data-page-node-id="mpNFA9ugi5o5VAgHnWaq70">真相是被发现的吗</h2><p data-page-node-id="hNnZhtuTkqbmGAAf84Vvsk">问题引入 · 悬疑推理与新闻生产，其实是同一套「建构」逻辑</p></div>
+      <div class="body row" data-page-node-id="iD8HZpMQUXnh3Jdn9CcOFb">
+        <div class="col-ink" style="flex:0 0 400px;" data-page-node-id="decBqZuhRoamWFv2zpdzu5">
+          <div class="kicker" style="color:var(--gold);" data-page-node-id="5Ug8AeeFqdy3imjAGIzPB5">一个反转</div>
+          <div class="big-num" style="color:var(--red);" data-page-node-id="9sEu9klD7T7j97ACC7kvr6">12<span style="font-size:26px;color:var(--paper);" data-page-node-id="GqepH8LRddP0zumOnPIDV3"> 刀</span></div>
+          <div class="stmt" style="margin-top:20px;" data-page-node-id="JaRLDrhUY1rEdteLd9NYhr">同一具尸体，波洛却给出<span style="color:var(--red);font-weight:800;" data-page-node-id="5g32smn8VH0dr1a7a0VKPZ">两套结论</span>——「外来杀手作案」与「十二人集体复仇」。</div>
+          <div class="rule" style="margin:20px 0;" data-page-node-id="8wsgGpCUYlzCvVXUMhFHWr"></div>
+          <div class="stmt" style="opacity:.85;" data-page-node-id="DHIJf3LNh63EerWx27adRR">事实没变，版本变了。决定你信哪一个的，不是证据本身，而是<span style="color:var(--gold);font-weight:800;" data-page-node-id="F7Otfn3wHXIxK6Gy9IAoUW">谁在叙述</span>。</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px;" data-page-node-id="xakmkMFo9HYTwAvxrEonLP">
+          <div class="col-white" data-page-node-id="ZMaeeSiJ08c9bMoHO9SDrD">
+            <div class="tagline" style="color:var(--red);" data-page-node-id="vvnHd1xeqbCSS4cdFr4eoh">新闻里的「东方快车」</div>
+            <div class="stmt" style="margin-top:10px;" data-page-node-id="8QZDLDPQheJKoF6RlEMDa7">同一场事故，不同媒体给出不同标题：有人写「制度漏洞」，有人写「个人过失」。事件是同一个，<strong data-page-node-id="PSwMlz6D2HwHVW1NOSy2dY">框架</strong>不同，公众看到的「真相」就不同。</div>
+          </div>
+          <div class="col-white" data-page-node-id="vFDyu2uqWVVd5bR3grXd9r">
+            <div class="tagline" style="color:var(--ink);" data-page-node-id="R5nAHtQKOHErqBNZ4Gmwhs">我们以为在「接收」，其实在被「引导」</div>
+            <div class="stmt" style="margin-top:10px;" data-page-node-id="vUEuDPMiviVH7CdjMSC8Au">媒体先报什么、忽略什么、用什么顺序讲，悄悄设置了我们思考的优先级——这就是<strong data-page-node-id="pQGs8gsB7xL7l0GpgfoeCn">议程设置</strong>在起作用。</div>
+          </div>
+          <div class="col-red" data-page-node-id="XDp215zpcfssDezKghvLuS">
+            <div class="tagline" data-page-node-id="ZqR5yGx1Liyf4VoytbOwco">核心命题</div>
+            <div class="stmt" style="margin-top:8px;" data-page-node-id="T4yZiaoNJMkNbR4ifq3UT7">新闻不等于事实本身，而是媒体通过框架、议程与叙事建构出来的「拟态环境」。</div>
+          </div>
+        </div>
+      </div>
+      <div class="foot" data-page-node-id="PsERDUsifa7APZ1h0QOeeS"><span data-page-node-id="5ct4ACcYT8IBO6MxKC6XUF">情节据阿加莎·克里斯蒂《东方快车谋杀案》（1934）</span><span class="pg" data-page-node-id="qG0HxroFLFpCIXpMFmzRCH">03 / 09</span></div>
+    </div>
+  </section>
+
+  <!-- P4 理论框架 -->
+  <section class="slide" style="background:var(--paper);" data-page-node-id="eGPW1oJUm1GivFQZnRBckW">
+    <div class="topbar" data-page-node-id="BDJe2mZa6KEoP2aTB23AG0"><i data-page-node-id="FAjftQ0ECjSIzGvwmkYh5F"></i></div>
+    <div class="pad" data-page-node-id="iYLlZHFEEbCjsvjT81YfVF">
+      <div class="head" data-page-node-id="7sySMvsAgBo9OVhkbe51ju"><h2 data-page-node-id="6FlHg6DGnQvr3m5z0AZikV">五把解剖刀</h2><p data-page-node-id="LlkSgEmwGZCfFY5ZcJC52d">理论框架 · 用传播学概念拆开「真相」的建构过程</p></div>
+      <div class="body concept" data-page-node-id="hxAF6goAbFyLszadrQ980J">
+        <div class="c" style="background:var(--ink);" data-page-node-id="g7pOQLBoCFJeHbn7rFZUnJ"><div class="k" style="color:var(--red);" data-page-node-id="NPUZTXLS4WJRKsdni3fuMb">议程设置</div><div class="v" style="color:var(--paper);" data-page-node-id="KUKqQoJeC2FUjvW9Kxsv5z">波洛先查什么、后查什么，决定读者先怀疑谁 → 媒体先报什么，决定公众先关注什么</div></div>
+        <div class="c" style="background:var(--red);" data-page-node-id="UUkf2TNkyMTEiujQAxBdsO"><div class="k" style="color:var(--white);" data-page-node-id="onuuOBYFSGA0xEW81CFyQF">框架理论</div><div class="v" style="color:var(--white);" data-page-node-id="HRMGNBAUQkzHfcijga8MC1">十二刀被讲成「集体复仇」还是「外来杀手」，是两套完全不同的真相</div></div>
+        <div class="c" style="background:var(--ink);" data-page-node-id="s4fPwjQIwk9pofuKsrkh1U"><div class="k" style="color:var(--gold);" data-page-node-id="kqlYm3EexHzQwgCEUnJLMu">把关人</div><div class="v" style="color:var(--paper);" data-page-node-id="5STq6CSYqkJI2oc9aWUcHl">波洛选择向警方隐瞒哪套结论 → 编辑选择登哪条、删哪条</div></div>
+        <div class="c" style="background:var(--red);" data-page-node-id="jlueElbvFVJpQJrvXAJXlA"><div class="k" style="color:var(--white);" data-page-node-id="hbtoDGaMjxvnhiMMmLjzYC">拟态环境</div><div class="v" style="color:var(--white);" data-page-node-id="m6FD7pxBztJWmKynrvth4E">读者看到的「案发经过」是作者给的有限信息 → 公众的认知是媒体呈现的拟态现实</div></div>
+        <div class="c" style="background:var(--ink);" data-page-node-id="ZXEbiBZZySyq7GfJ8I6s9J"><div class="k" style="color:var(--red);" data-page-node-id="SPamH4KBgcqXsTgqyhBDwd">使用与满足</div><div class="v" style="color:var(--paper);" data-page-node-id="Zya2IbDgDm7lV9S0uPnc1n">追凶的快感来自信息差与解谜参与 → 受众主动选择满足其好奇与立场的内容</div></div>
+      </div>
+      <div class="foot" data-page-node-id="nEGGZyQ92qqq8u3nb07GbE"><span data-page-node-id="1KyeEsTgG13koMFfnM4MRv">概念据传播学经典理论整理 · 为课堂示意</span><span class="pg" data-page-node-id="BIGgq7x7XUgDLAAWzXICiX">04 / 09</span></div>
+    </div>
+  </section>
+
+  <!-- P5 案例一：东方快车 -->
+  <section class="slide" style="background:var(--paper);" data-page-node-id="v0e1cJGNpV8rgAujqfUrWJ">
+    <div class="topbar" data-page-node-id="Hvw275ztL0eZTKG5bPpe3k"><i data-page-node-id="bDH93wyGYhmOxTF1X6pFpa"></i></div>
+    <div class="pad" data-page-node-id="IE0XsWQRhxDY0JAxbFSl7s">
+      <div class="head" data-page-node-id="mpOLotTLOyNJ6Jc56mtEOI"><h2 data-page-node-id="hq3Fl85OGEvGh2sSlDaODv">同一尸体，两套真相</h2><p data-page-node-id="IhRvIR0a36S0VbTGaizzDQ">案例① 东方快车谋杀案 · 框架竞争如何决定「真相」的公共版本</p></div>
+      <div class="body row" data-page-node-id="KpBAJvpkroECksMu3ycxmA">
+        <div class="col-ink" style="flex:1;" data-page-node-id="DCpjgW9kDmGCKSTZzWCQ4Q">
+          <div class="kicker" style="color:var(--gold);" data-page-node-id="RatDweupAvZMwdlOApnxFd">结论一 · 交给法律</div>
+          <div class="tagline" style="font-size:32px;margin:10px 0 18px;" data-page-node-id="jqLZYCcMTQCGCtinbyqA1Y">外来者作案</div>
+          <div class="stmt" style="opacity:.9;" data-page-node-id="tgnbLR8II01hDoB7t43xW4">外来杀手伪装乘客行凶后跳窗逃走，指向一个不存在的「哈里斯先生」。众人松了一口气——有台阶可下。</div>
+          <div class="rule" style="margin:18px 0;" data-page-node-id="D0Vl5gvcz9cQHDtoMPwQII"></div>
+          <div class="stmt" style="font-size:16px;opacity:.7;" data-page-node-id="sFqtky7OBgT3O7LX5clXhW">支持者：布克先生、康斯坦丁医生（后者甚至修改尸检报告来吻合）。</div>
+        </div>
+        <div class="col-red" style="flex:1;" data-page-node-id="ZBpXBIHRi5syYGX9M1Qx8L">
+          <div class="kicker" data-page-node-id="GGZRPIQXRKoiP1T6vLBCjT">结论二 · 交给良心</div>
+          <div class="tagline" style="font-size:32px;margin:10px 0 18px;" data-page-node-id="CNyxBhC0Wyffciu3xTI4PW">十二人递出刀</div>
+          <div class="stmt" data-page-node-id="DNjqzMya0kwNJrbPWHNfhj">车厢里的十二个人，每一人都递出了刀。这是集体复仇，无人辩解，也无人惊讶。</div>
+          <div class="rule" style="margin:18px 0;background:var(--ink);" data-page-node-id="lgMKU2IIE8p3b5ZUq4hTQW"></div>
+          <div class="stmt" style="font-size:16px;" data-page-node-id="CajHI56sXusFDKjnVZfx6n">哈巴德太太率先承认，十二人共同承担罪责，接受内心的审判。</div>
+        </div>
+      </div>
+      <div style="background:var(--ink);padding:14px 20px;margin-top:14px;" data-page-node-id="0zZtnGDFjxrX1um6QBA4yd">
+        <span style="color:var(--paper);font-size:17px;font-weight:700;" data-page-node-id="0rhnImzCFKl2P1Ivy4dF8i">「现在我得去打两场仗了——一场跟呈给警方的报告，一场跟</span>
+        <span style="color:var(--red);font-size:17px;font-weight:800;" data-page-node-id="VVyB2dw3Fhvgnr74Egjq3H">我自己的良心</span>
+        <span style="color:var(--paper);font-size:17px;font-weight:700;" data-page-node-id="FQfRCVFotIqRy0KkLLycO4">。」</span>
+        <span style="color:var(--gold);font-size:13px;margin-left:12px;" data-page-node-id="zhxOpaj6as9JGlDCJrcVMd">—— 1974 年电影版，波洛</span>
+      </div>
+      <div class="foot" data-page-node-id="E8c1sQmMSsm2QPEZTlhKW6"><span data-page-node-id="V7aQpUm9GZTjimPc62jdHD">同一事实，两套框架，两种真相 —— 框架理论的教科书案例</span><span class="pg" data-page-node-id="4t4Wlis1Dc2uaeKoHJPUTu">05 / 09</span></div>
+    </div>
+  </section>
+
+  <!-- P6 案例二：喜鹊谋杀案 -->
+  <section class="slide dark" data-page-node-id="ui7BqZ3Nwu8Use5mWC5f77">
+    <div style="position:absolute;top:0;left:0;right:0;height:8px;background:var(--red);" data-page-node-id="WvcRjI5HMCctb8SzFWlpn7"></div>
+    <main style="padding:54px 84px 0;" data-page-node-id="h105NE0soMy8yb1sdC5MiA">
+      <div class="eyebrow" data-page-node-id="KLizVWi77NLhTwGQYH324p">案例② · THE MAGPIE MURDERS</div>
+      <h1 style="font-size:52px;color:var(--paper);margin-top:10px;" data-page-node-id="1gA3xsv3AGDVaU3zWN29gC">谁在叙述，谁是真凶</h1>
+      <div class="rule" style="margin:18px 0 22px;" data-page-node-id="wVSvHQM1HTZtptb2Txdsf6"></div>
+      <div class="row" style="height:390px;gap:16px;" data-page-node-id="nJINcguYMKmbbNxTpy4kAU">
+        <div class="col-ink" style="border:1px solid rgba(244,239,230,.22);flex:1;" data-page-node-id="RrQa63XD0AV6spEYJMH5AK">
+          <div class="kicker" style="color:var(--gold);" data-page-node-id="IRORyAGR8SgiKfwQ5K6LhP">书中书 · 双层嵌套</div>
+          <div class="tagline" style="font-size:24px;margin:12px 0;" data-page-node-id="hPd8Tac1vRAQPH27hlFihx">现实世界的编辑在读一部没写完的小说</div>
+          <div class="stmt" style="opacity:.85;" data-page-node-id="kFP55CobUxPorhtrF6u4s7">苏珊·赖兰调查作者之死，与小说里侦探调查的谋杀案，两条线彼此映照。读者始终在追问：哪一层才是真的？</div>
+          <div class="rule" style="margin:18px 0;" data-page-node-id="iIqKswi3fRlxnPrzwOoQHI"></div>
+          <div class="stmt" style="font-size:16px;opacity:.7;" data-page-node-id="SPBgwxAooSYjTj1YPP67aI">真相被「叙述的层级」切割——这正是媒介时代我们面对的处境：信息层层转述，源头文件被不断改写。</div>
+        </div>
+        <div class="col-red" style="flex:1;" data-page-node-id="faovUKDQGnSa1F4pvIrKLQ">
+          <div class="kicker" data-page-node-id="EkhzT68aLehKLqKfU7BrdX">叙述性诡计</div>
+          <div class="tagline" style="font-size:24px;margin:12px 0;" data-page-node-id="M5S9fCucBeRFkj7LmKG1jP">最不可能的人，往往最可疑</div>
+          <div class="stmt" data-page-node-id="jl9piPBYdGyrYCl1iuyKTx">作者把关键信息藏在字里行间，读者以为自己在读探案，其实凶手早已在叙述中露面。</div>
+          <div class="rule" style="margin:18px 0;background:var(--ink);" data-page-node-id="nlSluSADtXE8kF0Ad81V8s"></div>
+          <div class="stmt" style="font-size:16px;" data-page-node-id="nyK3ZchodGfYGqan1ov0IT">对应传播学：媒体通过选择性呈现与信息差，塑造了受众「以为的真相」。</div>
+        </div>
+      </div>
+      <div style="margin-top:22px;border-left:4px solid var(--gold);padding-left:16px;" data-page-node-id="ZwsRXpNpImCYEjoxxREGxk">
+        <div style="font-size:19px;color:var(--paper);line-height:1.6;" data-page-node-id="Mgt25yNWTJJwx7Hgh1IR8D">叙述的权力，就是定义真相的权力。谁掌握叙事，谁就掌握了公众眼中的「事实」。</div>
+      </div>
+    </main>
+    <div class="foot" style="position:absolute;bottom:30px;left:84px;right:84px;" data-page-node-id="Ko9gLNG1mFHyPGmisVH1Gp">
+      <span data-page-node-id="7trBHU5hD1wpjqt0wD3uae">视觉与结构参考安东尼·霍洛维茨《喜鹊谋杀案》</span><span class="pg" style="color:var(--gold);" data-page-node-id="FjTWiOZ1ysfmxWXhA7Lco4">06 / 09</span>
+    </div>
+  </section>
+
+  <!-- P7 案例三：四道工序 -->
+  <section class="slide" style="background:var(--paper);" data-page-node-id="1EopMKDjo51aQ49H7OjQhS">
+    <div class="topbar" data-page-node-id="I0y5615cAHjjUNrS2mvpOm"><i data-page-node-id="ynUSROiwlwFH4jmSZe1jii"></i></div>
+    <div class="pad" data-page-node-id="nGuM6VOkpiphS87LH6vSRh">
+      <div class="head" data-page-node-id="rEImeBDfhkvAxEOs6Dqw00"><h2 data-page-node-id="ZdNzcMno64mSNVakpGjaLz">建构真相的四道工序</h2><p data-page-node-id="crMnWg3WixO5vT6sMgooNo">案例③ 从案件到新闻 · 一条信息变成「公共真相」的四个环节</p></div>
+      <div class="body flow" data-page-node-id="FbfnHhnyVGO7BG2WGhOBiJ">
+        <div class="step" style="background:var(--ink);color:var(--paper);" data-page-node-id="RsxSa4qhvtoASCkepJOuo5">
+          <div class="sn" style="color:var(--red);" data-page-node-id="cDZbKhYAVqFmGrPlHF6dgX">01</div><div class="st" data-page-node-id="I7NikN3fHovo397AS37P0d">选择</div>
+          <div class="sd" data-page-node-id="qZyb3fD0NgAGqqjBDO6AJF">把关人决定哪些线索进入视野。波洛清点七件证物，媒体决定报哪几条——被忽略的，就等于不存在。</div>
+        </div>
+        <div class="step" style="background:var(--white);border:1px solid var(--ink);" data-page-node-id="XtR1EXN4Snh7ShshXh1D2o">
+          <div class="sn" style="color:var(--red);" data-page-node-id="9sB20MJHPEb59I60ObgfjN">02</div><div class="st" style="color:var(--ink);" data-page-node-id="SdItPJg9YXgSDv9KDDXL8R">框架</div>
+          <div class="sd" style="color:var(--ink);" data-page-node-id="z8la2erjx9yeIWwf9In1Z8">给信息套上解释的框。「十二刀」可以是集体复仇，也可以是外来凶杀——框架决定归因方向。</div>
+        </div>
+        <div class="step" style="background:var(--red);color:var(--white);" data-page-node-id="1F8MX1sPcH3dxVyed3Dwsp">
+          <div class="sn" style="color:var(--ink);" data-page-node-id="0tzkL4hVKvD4hBiFU5LjLo">03</div><div class="st" data-page-node-id="xVDgfMHh0c3hQ6vnWHgsdF">编排</div>
+          <div class="sd" data-page-node-id="3Iltfl1asEsicJB16NSleR">顺序即意义。先报哪条、后报哪条，设置公众议程；读者的怀疑随之被一步步引导。</div>
+        </div>
+        <div class="step" style="background:var(--ink);color:var(--paper);" data-page-node-id="42yPoWylvO5TSxeERPwF16">
+          <div class="sn" style="color:var(--gold);" data-page-node-id="jjIxVrBiOHlcYFCrJznlAf">04</div><div class="st" data-page-node-id="J1zAxb98ditupLV5UgHnBg">揭晓</div>
+          <div class="sd" data-page-node-id="BwXAvSS5JiOvXLokSfCnc8">给出一个「答案」完成认知闭环。受众获得解谜快感（使用与满足），真相就此被定格。</div>
+        </div>
+      </div>
+      <div style="background:var(--red);padding:16px 22px;margin-top:14px;color:var(--white);font-size:18px;font-weight:700;" data-page-node-id="SHfPbuiv5GqjKjFRLd8BB6">
+        四道工序走完，一个「事实」就变成了公众眼中的「真相」——而它始终是被建构的。
+      </div>
+      <div class="foot" data-page-node-id="7ApUNPilEw48XaOTGRm5BU"><span data-page-node-id="WK89E2rs0iOcYkfKgULv6H">为课堂示意模型 · 结合案件叙事与新闻生产流程整理</span><span class="pg" data-page-node-id="kO67BMMR5Gz57Vu58Vw3s6">07 / 09</span></div>
+    </div>
+  </section>
+
+  <!-- P8 工具复盘 -->
+  <section class="slide" style="background:var(--paper);" data-page-node-id="323MIlEUeTNhPlBOsXomGt">
+    <div class="topbar" data-page-node-id="u78fqPWQa0NTrl30oQlrKL"><i data-page-node-id="3rfvTKMRKXwPK0R8aqX7sj"></i></div>
+    <div class="pad" data-page-node-id="UOWQOvVCbvFWri6HkUhuT2">
+      <div class="head" data-page-node-id="D5TrVFuU0aiSYkkvzXY90q"><h2 data-page-node-id="jAjG7V8WhTJAl8eDuzeCI1">三条路径，怎么选</h2><p data-page-node-id="xhUmrKGHO6LLShTm8SHip5">工具复盘 · 分别用 Skill 生成 PPT / HTML，找到最适合自己的流程</p></div>
+      <div class="body row" data-page-node-id="iXraPBZlo0DLChN6EwKZdO">
+        <div class="col-ink" style="flex:1;" data-page-node-id="FUo1ZIs6PYxpvki53DYICe">
+          <div class="kicker" style="color:var(--gold);" data-page-node-id="G3EsLQkHaU3IK8KsTTLRgZ">原生 PPTX</div>
+          <div class="tagline" style="font-size:30px;margin:10px 0;" data-page-node-id="4iKVGjFynptEUTfX0I0Wy9">可编辑 · 交作业最稳</div>
+          <div class="stmt" style="opacity:.9;" data-page-node-id="CKwRo8n4QSUpivvprPwD5P">用 tencent-pptx / slidep 逐页生成。Office/WPS 打开即改，兼容好，适合需要二次修改、课堂投屏的场景。</div>
+          <div class="rule" style="margin:16px 0;" data-page-node-id="eMV1JpudjNAng8nqYwfJGX"></div>
+          <div class="stmt" style="font-size:16px;opacity:.7;" data-page-node-id="yERuJ5b3FRK6zQdSBXwjw9">代价：要写结构式 DSL，逐页控制。</div>
+        </div>
+        <div class="col-red" style="flex:1;" data-page-node-id="FDDzsgCNxwoQWPxVbwsjN7">
+          <div class="kicker" data-page-node-id="fXRbwTqhmMdXlatx4QK3F6">HTML 演示页</div>
+          <div class="tagline" style="font-size:30px;margin:10px 0;" data-page-node-id="r7FHA3pfYrq9cO6lab9zkf">视觉自由 · 一链分享</div>
+          <div class="stmt" data-page-node-id="drbW0maI3Emu6zZ2sUNu0e">单文件 HTML，CSS/JS 内嵌，F11 全屏即演讲，部署到 GitHub Pages 发一个链接即可。</div>
+          <div class="rule" style="margin:16px 0;background:var(--ink);" data-page-node-id="zmCniAIZzm8nuG4sASohF8"></div>
+          <div class="stmt" style="font-size:16px;" data-page-node-id="JyGyFT4bBk68wdC0ai6MG6">代价：改内容要改代码，不如 PPTX 直观。</div>
+        </div>
+        <div class="col-white" style="flex:0 0 300px;" data-page-node-id="3MHZLRhfdjvdlYytROxRPT">
+          <div class="tagline" style="color:var(--red);" data-page-node-id="pr0qjT6ZwrplPuo6xKOoG8">PDF</div>
+          <div class="stmt" style="margin-top:12px;" data-page-node-id="KHEfttaxlVXhHRGCTv4wuN">由 PPTX 一键导出，用于归档与跨设备阅读，版面固定不跑版。</div>
+          <div class="rule" style="margin:16px 0;" data-page-node-id="UjqlkVhv5lvrQtv63UomBV"></div>
+          <div class="tagline" style="color:var(--ink);font-size:19px;" data-page-node-id="pIPHcfHf2rVNqOIYsgu5JD">我的选择</div>
+          <div class="stmt" style="margin-top:8px;font-weight:700;" data-page-node-id="WTCoHF9JbyCJufAeGYEplC">交作业用 PPTX，做展示用 HTML，归档用 PDF——三件套一起交付最完整。</div>
+        </div>
+      </div>
+      <div class="foot" data-page-node-id="AxzbIyt1gYsgMPpvlWk0aN"><span data-page-node-id="LmPLf0pbCbYWMQlWz7gaRV">流程已封装为 Skill：ppt-designer / ppt-multiformat-delivery</span><span class="pg" data-page-node-id="r31fqTKcvqUHDvVUyFKLEZ">08 / 09</span></div>
+    </div>
+  </section>
+
+  <!-- P9 结尾 -->
+  <section class="slide dark end" data-page-node-id="VclN2BzimgLo24I9u8aanp">
+    <div class="q" data-page-node-id="ZnTC1t2987fkqSxL7POYxy">?</div>
+    <div style="position:absolute;top:0;left:0;width:16px;height:100%;background:var(--red);" data-page-node-id="4VptSDouhDvGidljvEgB98"></div>
+    <div class="endmain" data-page-node-id="71MFQeuWrvQhTAZi1pqrHI">
+      <div class="eyebrow" data-page-node-id="LyFbLzpFA4PFS4T8UZ5y9h">结语 · THE LAST WORD</div>
+      <h1 style="margin-top:8px;" data-page-node-id="8YLxHVQAIxPEV1UvMKc3H0">真相之外，还有问题</h1>
+      <div class="cards" data-page-node-id="c6rn6Lo1g5jglbg6E1ekYG">
+        <div class="card" data-page-node-id="a3Ujn2VbujUiVFGdT3Ydsu"><div class="cn" data-page-node-id="ddG494ZNioj3kPvNfWQa3Z">01</div><div class="ct" data-page-node-id="RtYZKvS5HwKVLjMCVQKif0">谜底会过时，框架不会</div><div class="cd" data-page-node-id="yQAjDVU6i3FagdjvLPMbdP">案件会被重拍、被重述，答案始终没变；但讲法一变，公众看到的真相就变了。</div></div>
+        <div class="card" data-page-node-id="jYQQPbkXA0sF30VmNaqsYV"><div class="cn" data-page-node-id="Q30HMG1XXmNRx5MwYdQ4Wz">02</div><div class="ct" data-page-node-id="bQnNkbuboSnOCxYgGEKvYU">好叙事不靠诡计堆砌</div><div class="cd" data-page-node-id="2DBqHsu6vP4l0b2AGEG0jX">十二刀、停摆的表、烧焦的信——每个细节都在为「框架」服务，这是它动人的原因。</div></div>
+        <div class="card" data-page-node-id="dEmlvI2G4bBxDAxCi6d99P"><div class="cn" data-page-node-id="fVEMFIPuCSyWkKS6VkVvWd">03</div><div class="ct" data-page-node-id="2eDVjAyyOJxTGUlsOg2yd2">问题不是「谁」而是「怎么被讲」</div><div class="cd" data-page-node-id="KlVKQWphwkTdECbF7yZvG9">媒介如何挑选、编排、呈现事实，才是每个新闻接收者该追问的。</div></div>
+      </div>
+      <div class="cta" data-page-node-id="zUyTBEProUHwrwb1bN1V7N">
+        <div class="l" data-page-node-id="75os159ygz97uafs6t1Cz2">保持怀疑：你看到的「真相」，是被建构出来的。</div>
+        <div class="r" data-page-node-id="t3pCQGqndCbPSZoz0f4bRA">谢谢 · Q&amp;A ｜ 09 / 09</div>
+      </div>
+    </div>
+    <div class="foot" style="position:absolute;bottom:26px;left:84px;" data-page-node-id="xZGmqaWWYL5xZMznmDI86A">
+      <span style="opacity:.5;" data-page-node-id="Zg6IoPpuuSsV87ggaMotDy">媒体如何建构真相 · 新闻传播视角 · 第13周</span>
+    </div>
+  </section>
+
+</div>
+
+<div id="bar" data-page-node-id="tHPF1pu7R5obKL3Ogc483b"></div>
+<div id="ctrls" data-page-node-id="EIaKwyWbTz17OygnwhVsei">
+  <button id="prev" title="上一页（←）" data-page-node-id="uSNmAdf04GxTe8mDyf1bsI">‹</button>
+  <span id="counter" data-page-node-id="Bzkb0T2AZdYsEQJTBWD5hE">01 / 09</span>
+  <button id="next" title="下一页（→）" data-page-node-id="bxRgMahGQSizAOkZCDG6kg">›</button>
+</div>
+<div id="hint" data-page-node-id="LDu2IpzkNjLqiX28VEj2m2">← → 翻页 · 空格下一页 · F 全屏</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var total=slides.length, cur=0;
+  var counter=document.getElementById('counter');
+  var bar=document.getElementById('bar');
+  var stage=document.getElementById('stage');
+  function pad(n){return n<10?'0'+n:''+n;}
+  function show(i){
+    cur=Math.max(0,Math.min(total-1,i));
+    slides.forEach(function(s,k){s.classList.toggle('active',k===cur);});
+    counter.textContent=pad(cur+1)+' / '+pad(total);
+    bar.style.width=((cur+1)/total*100)+'%';
+    if(location.hash!=='#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));
+  }
+  function next(){show(cur+1);}
+  function prev(){show(cur-1);}
+  function fit(){
+    var sx=window.innerWidth/1280, sy=window.innerHeight/720, s=Math.min(sx,sy);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  document.getElementById('next').addEventListener('click',next);
+  document.getElementById('prev').addEventListener('click',prev);
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();next();}
+    else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();prev();}
+    else if(e.key==='Home'){e.preventDefault();show(0);}
+    else if(e.key==='End'){e.preventDefault();show(total-1);}
+    else if(e.key==='f'||e.key==='F'){
+      if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+      else{document.exitFullscreen&&document.exitFullscreen();}
+    }
+  });
+  // 点击左右半屏翻页（避开底部控件）
+  stage.addEventListener('click',function(e){
+    if(e.clientY>window.innerHeight-70) return;
+    if(e.clientX>window.innerWidth/2) next(); else prev();
+  });
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',function(){
+    var h=parseInt(location.hash.slice(1),10);
+    if(!isNaN(h)) show(h-1);
+  });
+  fit();
+  var init=parseInt(location.hash.slice(1),10);
+  show(isNaN(init)?0:init-1);
+})();
+</script>
+</body>
+</html>

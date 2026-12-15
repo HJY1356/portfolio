@@ -81,6 +81,8 @@ const SITE_DATA = {
       color: "#8E5A5A",
       summary: "第一份网页作业。以《红楼梦》为内容内核，用 banner、人物卡、研读场景和背景音乐/视频，做了一次「图文 + 声画」的综合表达尝试。",
       link: "index01.html",
+      siteUrl: "works/a1/index.html",   // 原作业网页（本地打包，可离线/线上直接打开）
+      siteLabel: "打开原作业网页",
       external: false,
       detail: {
         background: "《红楼梦》信息密度高、人物关系复杂，线性文字很难让人快速建立印象。作业希望借网页的多媒体与交互能力，把「读」变成「逛」。",
@@ -134,6 +136,8 @@ const SITE_DATA = {
       color: "#4A7C8C",
       summary: "把传播学概念做成可操作的互动页面：读者不是读定义，而是通过点击、切换、对比，自己「看见」理论在发生。",
       link: "index03.html",
+      siteUrl: "works/a3/index.html",
+      siteLabel: "打开原作业网页",
       external: false,
       detail: {
         background: "传播学概念常被讲得很抽象。学生能背下定义，却说不清它在现实里长什么样。作业试图用交互补上这一环。",
@@ -159,6 +163,8 @@ const SITE_DATA = {
       color: "#A63A3A",
       summary: "以新闻传播视角读推理小说：真相不是躺在现场等你发现，而是由「谁在叙述、选择哪些线索、如何编排顺序」一步步建构出来的。",
       link: "index04.html",
+      siteUrl: "works/a4/index.html",
+      siteLabel: "打开原作业网页",
       external: false,
       detail: {
         background: "推理叙事把「建构」做到了极致：读者拿到的是选择性投喂的信息，跟着侦探走一条被设计好的认知路径。这与新闻生产高度同构。",
